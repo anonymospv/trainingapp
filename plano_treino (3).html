@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FORGE">
+<meta name="theme-color" content="#0a0a0a">
+<title>FORGE — Plano de Treino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: #111111;
+  --card: #161616;
+  --card2: #1c1c1c;
+  --lime: #c8ff00;
+  --orange: #ff5a1f;
+  --blue: #3d8bff;
+  --text: #f5f5f5;
+  --muted: #666;
+  --muted2: #444;
+  --border: #222;
+  --border2: #2a2a2a;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  padding-bottom: calc(80px + var(--safe-bot));
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* ── TOP HEADER ── */
+.app-header {
+  position: sticky; top:0; z-index:100;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
+  padding: calc(var(--safe-top) + 12px) 20px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.app-logo {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.8rem; font-weight: 900;
+  letter-spacing: 4px; color: var(--lime);
+  line-height: 1;
+}
+.app-logo span { color: var(--muted); font-weight: 400; font-size: 0.65rem; letter-spacing: 2px; display:block; margin-top:-2px; }
+.header-streak {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--card2); border: 1px solid var(--border2);
+  border-radius: 20px; padding: 6px 12px;
+}
+.header-streak .streak-fire { font-size: 1rem; }
+.header-streak .streak-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--orange);
+}
+.header-streak .streak-lbl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+/* ── SCROLL CONTAINER ── */
+.scroll-body { padding: 16px 16px 0; position: relative; z-index:1; }
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::after { content:''; flex:1; height:1px; background: var(--border); }
+
+/* ── HOJE HERO ── */
+.hoje-hero {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 16px;
+  position: relative; overflow: hidden;
+}
+.hoje-hero::before {
+  content:''; position:absolute; top:-30px; right:-20px;
+  width:120px; height:120px; border-radius:50%;
+  background: radial-gradient(circle, rgba(200,255,0,0.06), transparent 70%);
+  pointer-events:none;
+}
+.hoje-emoji { font-size: 2.8rem; flex-shrink:0; }
+.hoje-text { flex:1; }
+.hoje-lbl { font-size: 0.65rem; color: var(--muted); text-transform:uppercase; letter-spacing:2px; }
+.hoje-nome {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem; font-weight: 900;
+  color: var(--lime); letter-spacing: 2px; line-height:1.1;
+}
+.hoje-sub { font-size: 0.82rem; color: #aaa; margin-top: 3px; }
+.hoje-btn {
+  background: var(--lime); color: #000;
+  border: none; border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 0.85rem;
+  letter-spacing: 1px; cursor: pointer;
+  flex-shrink: 0; white-space: nowrap;
+  position: relative; z-index: 50;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.hoje-btn:active { transform: scale(0.96); opacity: 0.85; }
+
+/* ── PROGRESS CARD ── */
+.progress-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.progress-top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; }
+.progress-semana {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.15rem; font-weight: 700; color: var(--text);
+  letter-spacing: 1px;
+}
+.progress-falta { font-size: 0.72rem; color: var(--muted); }
+.pbar { width:100%; height:5px; background:var(--border2); border-radius:999px; overflow:hidden; }
+.pbar-fill { height:100%; background: linear-gradient(90deg, var(--lime), #aaff00); border-radius:999px; transition: width 0.8s cubic-bezier(.4,0,.2,1); width:0%; }
+.progress-fase {
+  margin-top: 10px;
+  font-size: 0.75rem; color: var(--muted);
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.fase-pill {
+  background: var(--border); border-radius: 20px;
+  padding: 3px 10px; font-size: 0.68rem; color: var(--muted2);
+}
+.fase-pill.active-fase { background: rgba(200,255,0,0.12); color: var(--lime); border: 1px solid rgba(200,255,0,0.2); }
+
+/* ── STATS ROW ── */
+.stats-row { display:grid; grid-template-columns: repeat(3,1fr); gap:8px; margin-bottom:12px; }
+.stat-card {
+  background: var(--card); border:1px solid var(--border2);
+  border-radius: var(--radius-sm); padding: 14px 10px; text-align:center;
+  transition: transform 0.15s;
+}
+.stat-card:active { transform: scale(0.97); }
+.stat-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.9rem; font-weight: 800; color: var(--lime);
+  line-height: 1; letter-spacing: 1px;
+}
+.stat-lbl { font-size: 0.63rem; color: var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+
+/* ── CALENDÁRIO ── */
+.cal-card {
+  background: var(--card); border:1px solid var(--border2);
+  border-radius: var(--radius); padding: 16px;
+  margin-bottom: 12px;
+}
+.cal-nav { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.cal-nav-btn {
+  background: var(--card2); border:1px solid var(--border2);
+  color: var(--muted); border-radius: 8px;
+  width:32px; height:32px; font-size:1rem;
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+  transition: all 0.15s;
+}
+.cal-nav-btn:active { background: var(--lime); color:#000; }
+.cal-mes-nome {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem; font-weight: 800; letter-spacing: 2px; color: var(--text);
+}
+.cal-dias-semana {
+  display: grid; grid-template-columns: repeat(7,1fr);
+  gap: 3px; margin-bottom: 4px;
+}
+.cal-ds { text-align:center; font-size:0.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; padding-bottom:4px; }
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+.cal-day {
+  aspect-ratio:1; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.72rem; font-weight:500; cursor:pointer;
+  background: var(--surface); color: var(--muted);
+  border:1px solid transparent; transition: all 0.15s;
+  position:relative;
+}
+.cal-day.treino-day { background: rgba(255,255,255,0.03); color:#999; border-color:var(--border); }
+.cal-day.today { border-color: var(--lime)!important; color: var(--lime)!important; font-weight:700; }
+.cal-day.feito {
+  background: var(--lime); color:#000; font-weight:700;
+  border-color: var(--lime);
+  box-shadow: 0 0 10px rgba(200,255,0,0.25);
+}
+.cal-day.outro-mes { opacity:0.2; cursor:default; pointer-events:none; }
+.cal-day.descanso-day { opacity:0.35; cursor:default; }
+.cal-day:active:not(.outro-mes):not(.descanso-day) { transform:scale(0.9); }
+
+.check-btn-grande {
+  width:100%; margin-top:12px;
+  background: var(--lime); color:#000;
+  border:none; border-radius: var(--radius-sm);
+  padding:14px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:800; font-size:1.05rem; letter-spacing:3px;
+  cursor:pointer; transition: all 0.15s;
+}
+.check-btn-grande:active { transform:scale(0.98); opacity:0.85; }
+.check-btn-grande:disabled {
+  background: var(--card2); color: var(--muted);
+  border:1px solid var(--border2); cursor:default;
+  box-shadow:none;
+}
+.streak-mini {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  margin-top:10px; font-size:0.78rem; color:var(--muted);
+}
+.streak-mini strong { color:var(--orange); font-weight:700; }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  position:fixed; bottom:0; left:0; right:0; z-index:200;
+  background: rgba(10,10,10,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top:1px solid var(--border);
+  display:flex; padding: 10px 0 calc(10px + var(--safe-bot));
+}
+.nav-item {
+  flex:1; display:flex; flex-direction:column;
+  align-items:center; gap:3px; cursor:pointer;
+  padding:4px; transition: opacity 0.15s;
+  border:none; background:transparent;
+}
+.nav-item:active { opacity:0.6; }
+.nav-icon { font-size:1.3rem; line-height:1; }
+.nav-lbl {
+  font-size:0.6rem; text-transform:uppercase;
+  letter-spacing:1px; color:var(--muted); font-weight:600;
+}
+.nav-item.active .nav-lbl { color:var(--lime); }
+.nav-item.active .nav-icon { filter: drop-shadow(0 0 4px rgba(200,255,0,0.6)); }
+
+/* ── PAGES ── */
+.page { display:none; }
+.page.active { display:block; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  background: var(--surface);
+  border:1px solid var(--border2); border-left:4px solid var(--lime);
+  border-radius: var(--radius); padding:16px;
+  margin-bottom:14px;
+}
+.page-header h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.6rem; font-weight:900; color:var(--lime);
+  letter-spacing:2px;
+}
+.page-header .ph-periodo { font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+.page-header .ph-obj { margin-top:10px; font-size:0.84rem; color:var(--text); line-height:1.55; }
+.page-header .ph-obj strong { color:var(--orange); }
+
+/* ── TABS (fases) ── */
+.fase-tabs {
+  display:flex; gap:6px; overflow-x:auto;
+  padding-bottom:2px; margin-bottom:14px;
+  scrollbar-width:none;
+}
+.fase-tabs::-webkit-scrollbar { display:none; }
+.fase-tab {
+  flex-shrink:0; background:var(--card2);
+  border:1px solid var(--border2); color:var(--muted);
+  border-radius:20px; padding:7px 14px;
+  font-size:0.75rem; font-family:'Barlow',sans-serif; font-weight:500;
+  cursor:pointer; transition:all 0.2s; white-space:nowrap;
+}
+.fase-tab.active { background:var(--lime); color:#000; border-color:var(--lime); font-weight:700; }
+.fase-tab:active { transform: scale(0.96); }
+
+/* ── TREINO SECTION ── */
+.treino-bloco { margin-bottom:16px; }
+.treino-bloco-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem; font-weight:800; letter-spacing:2px;
+  color:var(--orange); margin-bottom:8px;
+  display:flex; align-items:center; gap:8px;
+}
+.treino-bloco-title::before { content:''; width:3px; height:18px; background:var(--orange); border-radius:2px; }
+
+/* ── EXERCISE CARD ── */
+.ex-card {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius: var(--radius-sm); padding:13px 14px;
+  margin-bottom:7px; display:flex; align-items:flex-start; gap:12px;
+  cursor:pointer; transition: all 0.2s; position:relative; overflow:hidden;
+}
+.ex-card::after {
+  content:''; position:absolute; inset:0;
+  background: rgba(200,255,0,0); transition: background 0.2s;
+}
+.ex-card.done::after { background: rgba(200,255,0,0.03); }
+.ex-card.done { opacity:0.45; }
+.ex-card:active { transform: scale(0.99); }
+
+.ex-check {
+  width:26px; height:26px; border-radius:50%;
+  border:2px solid var(--border2); background:transparent;
+  flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  color:transparent; font-size:13px; transition:all 0.2s; margin-top:1px;
+  pointer-events:none;
+}
+.ex-card.done .ex-check { background:var(--lime); border-color:var(--lime); color:#000; }
+
+.ex-body { flex:1; min-width:0; }
+.ex-name { font-size:0.9rem; font-weight:600; color:var(--text); line-height:1.3; }
+.ex-badges { display:flex; gap:5px; margin-top:6px; flex-wrap:wrap; }
+.badge {
+  font-size:0.67rem; padding:3px 8px; border-radius:20px;
+  font-weight:600; letter-spacing:.3px;
+}
+.b-series { background:#0d1f0d; color:#5fff5f; border:1px solid #1a3a1a; }
+.b-reps   { background:#0d0d1f; color:#5f9fff; border:1px solid #1a1a3a; }
+.b-peso   { background:#1f1400; color:var(--lime); border:1px solid #3a2800; }
+.ex-obs { font-size:0.7rem; color:var(--muted); margin-top:5px; font-style:italic; line-height:1.4; }
+
+/* ── WARNING / INFO BANNERS ── */
+.warn-card {
+  background:#1a0a0a; border:1px solid #3a1a1a;
+  border-radius:var(--radius-sm); padding:12px 14px;
+  font-size:0.8rem; color:#ff9999; margin-bottom:10px;
+  display:flex; gap:8px; align-items:flex-start;
+}
+.warn-card strong { color:#ffbbbb; display:block; margin-bottom:2px; font-size:0.78rem; }
+.cardio-banner {
+  background:linear-gradient(135deg,#151500,#1f1f00);
+  border:1px solid #303000; border-radius:var(--radius-sm);
+  padding:13px 14px; margin-bottom:12px; text-align:center;
+}
+.cardio-banner strong {
+  color:var(--lime); font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem; letter-spacing:2px;
+}
+.cardio-banner p { font-size:0.75rem; color:var(--muted); margin-top:3px; }
+
+/* ── META ITEMS ── */
+.metas-grid { display:grid; gap:7px; margin-top:8px; }
+.meta-item {
+  background:var(--card2); border:1px solid var(--border);
+  border-radius:var(--radius-sm); padding:12px;
+  font-size:0.82rem; line-height:1.5;
+}
+.meta-item strong {
+  color:var(--lime); font-size:0.7rem; text-transform:uppercase;
+  letter-spacing:1px; display:block; margin-bottom:3px;
+}
+
+/* ── RESET BTN ── */
+.reset-btn {
+  background:transparent; border:1px solid var(--border2); color:var(--muted);
+  border-radius:var(--radius-sm); padding:11px; width:100%; margin-top:12px;
+  font-family:'Barlow',sans-serif; font-size:0.8rem; cursor:pointer;
+  transition:all 0.2s;
+}
+.reset-btn:active { border-color:var(--lime); color:var(--lime); }
+
+/* ── DONE OVERLAY ── */
+.done-overlay {
+  display:none; position:fixed; inset:0; z-index:999;
+  background:rgba(0,0,0,0.85); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center; flex-direction:column;
+  gap:16px;
+}
+.done-overlay.show { display:flex; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0; transform:scale(0.9)} to{opacity:1;transform:scale(1)} }
+.done-emoji { font-size:5rem; animation: bounce 0.6s ease; }
+@keyframes bounce { 0%{transform:scale(0)} 60%{transform:scale(1.2)} 100%{transform:scale(1)} }
+.done-txt {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:2.5rem; font-weight:900; color:var(--lime);
+  letter-spacing:3px; text-align:center;
+}
+.done-sub { font-size:0.9rem; color:var(--muted); text-align:center; }
+.done-close {
+  background:var(--lime); color:#000; border:none;
+  border-radius:var(--radius-sm); padding:14px 32px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem; font-weight:800; letter-spacing:2px;
+  cursor:pointer; margin-top:8px;
+}
+
+/* ── REGISTROS ── */
+.reg-section {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:var(--radius); padding:16px; margin-bottom:12px;
+}
+.reg-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.05rem; font-weight:800; color:var(--lime);
+  letter-spacing:2px; margin-bottom:12px;
+  display:flex; align-items:center; gap:8px;
+}
+.reg-row { display:flex; gap:7px; margin-bottom:10px; flex-wrap:wrap; }
+.reg-input, .reg-select {
+  background:var(--surface); border:1px solid var(--border2);
+  color:var(--text); border-radius:var(--radius-sm);
+  padding:10px 12px; font-family:'Barlow',sans-serif; font-size:0.85rem;
+  flex:1; min-width:80px; -webkit-appearance:none;
+}
+.reg-input:focus, .reg-select:focus { outline:none; border-color:var(--lime); }
+.reg-add-btn {
+  background:var(--lime); color:#000; border:none;
+  border-radius:var(--radius-sm); padding:10px 16px;
+  font-family:'Barlow Condensed',sans-serif; font-weight:700;
+  font-size:0.9rem; letter-spacing:1px; cursor:pointer;
+  transition:transform 0.15s;
+}
+.reg-add-btn:active { transform:scale(0.96); }
+
+.peso-entry, .carga-entry {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:10px 0; border-bottom:1px solid var(--border);
+}
+.peso-entry:last-child, .carga-entry:last-child { border-bottom:none; }
+.pe-val { font-family:'Barlow Condensed',sans-serif; font-size:1.4rem; font-weight:700; color:var(--lime); }
+.pe-date { font-size:0.68rem; color:var(--muted); margin-top:1px; }
+.pe-diff, .ce-diff { font-size:0.75rem; font-weight:700; }
+.diff-down { color:#5fff5f; }
+.diff-up   { color:#ff7070; }
+.ce-ex { font-size:0.85rem; font-weight:600; color:var(--text); }
+.ce-date { font-size:0.68rem; color:var(--muted); margin-top:1px; }
+.ce-val { font-family:'Barlow Condensed',sans-serif; font-size:1.2rem; font-weight:700; color:var(--lime); text-align:right; }
+.reg-empty { font-size:0.78rem; color:var(--muted); font-style:italic; text-align:center; padding:16px 0; }
+
+.del-btn {
+  background:transparent; border:none; color:var(--muted2);
+  font-size:0.9rem; cursor:pointer; padding:4px 6px; margin-left:6px;
+  border-radius:6px; transition:all 0.15s;
+}
+.del-btn:active { color:var(--orange); background:rgba(255,90,31,0.1); }
+
+/* ── DIETA / REGRAS ── */
+.info-card {
+  background:var(--card); border:1px solid var(--border2);
+  border-left:3px solid var(--orange);
+  border-radius:var(--radius-sm); padding:14px;
+  margin-bottom:8px;
+}
+.info-card h4 {
+  font-size:0.72rem; text-transform:uppercase; letter-spacing:1px;
+  color:var(--orange); margin-bottom:7px;
+  font-family:'Barlow Condensed',sans-serif; font-weight:700;
+}
+.info-card p { font-size:0.84rem; color:var(--text); line-height:1.6; }
+.info-card p strong { color:var(--lime); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 360px) {
+  .hoje-nome { font-size:1.6rem; }
+  .stat-val { font-size:1.6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="app-logo">FORGE<span>PLANO DE TREINO</span></div>
+  <div class="header-streak">
+    <span class="streak-fire">🔥</span>
+    <span class="streak-num" id="hdr-streak">0</span>
+    <span class="streak-lbl">dias</span>
+  </div>
+</header>
+
+<!-- DONE OVERLAY -->
+<div class="done-overlay" id="done-overlay" onclick="closeDone()">
+  <div class="done-emoji">💪</div>
+  <div class="done-txt">TREINO<br>CONCLUÍDO!</div>
+  <div class="done-sub">Mais um dia na direção certa.</div>
+  <button class="done-close" onclick="closeDone()">CONTINUAR</button>
+</div>
+
+<!-- ════ HOME PAGE ════ -->
+<div class="page active" id="page-home">
+  <div class="scroll-body">
+
+    <div class="section-title">Hoje</div>
+
+    <!-- HOJE HERO -->
+    <div class="hoje-hero" style="position:relative">
+      <div class="hoje-emoji" id="hoje-emoji">💪</div>
+      <div class="hoje-text">
+        <div class="hoje-lbl">Treino do dia</div>
+        <div class="hoje-nome" id="hoje-nome">TREINO A</div>
+        <div class="hoje-sub" id="hoje-sub">Peito + Bíceps</div>
+      </div>
+      <button class="hoje-btn" id="hoje-btn" onclick="event.stopPropagation();irParaHoje();" type="button">Ver →</button>
+    </div>
+
+    <!-- SEMANA PROGRESS -->
+    <div class="progress-card">
+      <div class="progress-top">
+        <div class="progress-semana" id="prog-semana">Semana 1 de 30</div>
+        <div class="progress-falta" id="prog-falta">30 semanas</div>
+      </div>
+      <div class="pbar"><div class="pbar-fill" id="prog-fill"></div></div>
+      <div class="progress-fase" id="prog-fases"></div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" id="stat-peso">97kg</div>
+        <div class="stat-lbl">Peso atual</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">82kg</div>
+        <div class="stat-lbl">Meta dez</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="stat-treinos">0</div>
+        <div class="stat-lbl">Treinos</div>
+      </div>
+    </div>
+
+    <div class="section-title">Ofensiva</div>
+
+    <!-- CALENDÁRIO -->
+    <div class="cal-card">
+      <div class="cal-nav">
+        <button class="cal-nav-btn" onclick="navCal(-1)">‹</button>
+        <div class="cal-mes-nome" id="cal-titulo">MAIO 2026</div>
+        <button class="cal-nav-btn" onclick="navCal(1)">›</button>
+      </div>
+      <div class="cal-dias-semana">
+        <div class="cal-ds">Dom</div><div class="cal-ds">Seg</div>
+        <div class="cal-ds">Ter</div><div class="cal-ds">Qua</div>
+        <div class="cal-ds">Qui</div><div class="cal-ds">Sex</div>
+        <div class="cal-ds">Sáb</div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <button class="check-btn-grande" id="check-hoje-btn" onclick="marcarHoje()">✓ TREINEI HOJE</button>
+      <div class="streak-mini">
+        Sequência atual: <strong id="streak-txt">0 dias 🔥</strong>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ TREINO PAGE ════ -->
+<div class="page" id="page-treino">
+  <div class="scroll-body">
+
+    <div class="fase-tabs">
+      <button class="fase-tab active" onclick="showFase('f1',this)">Fase 1 · Jun-Jul</button>
+      <button class="fase-tab" onclick="showFase('f2',this)">Fase 2 · Ago-Set</button>
+      <button class="fase-tab" onclick="showFase('f3',this)">Fase 3 · Out-Nov</button>
+      <button class="fase-tab" onclick="showFase('f4',this)">Fase 4 · Dez</button>
+    </div>
+
+    <!-- ── FASE 1 ── -->
+    <div id="f1" class="fase-content-inner">
+
+      <div class="page-header">
+        <h2>FASE 1 — BASE</h2>
+        <div class="ph-periodo">Junho → Julho 2026 · 8 semanas</div>
+        <div class="ph-obj">Objetivo: <strong>Criar base sólida, perder 4-6kg, preservar músculo.</strong><br>Déficit ~500 kcal/dia · Meta ao final: 91-93kg</div>
+      </div>
+
+      <div class="warn-card">
+        <span>⚠️</span>
+        <div><strong>Tendão de Aquiles</strong>Panturrilha sempre com peso leve (máx 20kg), movimento lento. Se doer, para imediatamente.</div>
+      </div>
+
+      <div class="cardio-banner">
+        <strong>🔥 CARDIO DIÁRIO — 20 MIN · 6KM/H</strong>
+        <p>Todos os dias, inclusive dias sem musculação</p>
+      </div>
+
+      <!-- TREINO A -->
+      <div class="treino-bloco">
+        <div class="treino-bloco-title">TREINO A — PEITO + BÍCEPS</div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Supino Reto Halter</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">8-10 reps</span><span class="badge b-peso">21kg cada</span></div><div class="ex-obs">Semanas 1-4: 21kg. Faz 10 reps fácil? → sobe para 24kg</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Supino Inclinado Halter</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">19kg cada</span></div><div class="ex-obs">Sobe quando conseguir 12 reps nas 3 séries</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Crucifixo Máquina</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">12-15 reps</span><span class="badge b-peso">50kg</span></div><div class="ex-obs">Finalização. Foco em sentir o peito, não em peso</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Rosca Direta c/ Giro Martelo</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">10kg cada</span></div><div class="ex-obs">Semana 5: tenta 12kg se estiver fácil</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Rosca Martelo</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">10kg cada</span></div><div class="ex-obs">Braquial e antebraço. Sem balanço, movimento controlado</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Rosca Scott Barra W</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">14kg</span></div><div class="ex-obs">Foco em contração no topo. Sobe 2kg quando dominar</div></div></div>
+      </div>
+
+      <!-- TREINO B -->
+      <div class="treino-bloco">
+        <div class="treino-bloco-title">TREINO B — COSTAS + TRÍCEPS</div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Puxada Alta Aberta (Barra)</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">8-10 reps</span><span class="badge b-peso">45kg</span></div><div class="ex-obs">Semana 3: tenta 50kg. Puxa pelo cotovelo, não pela mão</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Puxada Alta Triângulo</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">45kg</span></div><div class="ex-obs">Pegada neutra ativa dorsais inferiores. Mantém 45kg por 4 semanas</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Remada Baixa Triângulo</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">45kg</span></div><div class="ex-obs">Coluna ereta. Puxa até o abdômen, não a cintura</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Tríceps Corda</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">15 reps</span><span class="badge b-peso">50kg</span></div><div class="ex-obs">Abre a corda no final da extensão. Sem. 5: tenta 55kg</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Tríceps Francês (Corda na Polia)</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">12 reps</span><span class="badge b-peso">25kg</span></div><div class="ex-obs">Cotovelos fixos. Semana 5: tenta 30kg</div></div></div>
+      </div>
+
+      <!-- TREINO C -->
+      <div class="treino-bloco">
+        <div class="treino-bloco-title">TREINO C — PERNA + OMBRO</div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Leg Press</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">160kg</span></div><div class="ex-obs">Semana 3: tenta 180kg. Joelhos não travam no topo</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Cadeira Extensora</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">12 reps</span><span class="badge b-peso">50kg</span></div><div class="ex-obs">Descida lenta (3 segundos). Semana 5: 55kg</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Cadeira Flexora</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">12 reps</span><span class="badge b-peso">50kg</span></div><div class="ex-obs">Isquiotibiais. Semana 5: tenta 55kg</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Panturrilha ⚠️</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">15 reps</span><span class="badge b-peso">20kg MAX</span></div><div class="ex-obs">Movimento LENTO. Tendão de Aquiles — para se doer</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Elevação Lateral</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">12-15 reps</span><span class="badge b-peso">8kg cada</span></div><div class="ex-obs">Cotovelo levemente dobrado. Sem. 5: tenta 10kg</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Elevação Frontal</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">12 reps</span><span class="badge b-peso">8kg cada</span></div><div class="ex-obs">Sobe quando dominar o 8kg</div></div></div>
+        <div class="ex-card" onclick="toggleEx(this)"><div class="ex-check">✓</div><div class="ex-body"><div class="ex-name">Desenvolvimento Halter</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">12kg cada</span></div><div class="ex-obs">Principal de ombro. Semana 5: tenta 14kg</div></div></div>
+      </div>
+
+      <div class="metas-grid">
+        <div class="meta-item"><strong>Meta de Peso — Fase 1</strong>Início: ~97kg → Final Julho: 91-93kg (-4 a 6kg em 8 semanas)</div>
+        <div class="meta-item"><strong>Meta de Força — Fase 1</strong>Supino: 21→24kg · Bíceps: 10→12kg · Leg: 160→180kg · Ombro: 12→14kg</div>
+        <div class="meta-item"><strong>Regra de Progressão</strong>Fez 10+ reps fácil nas últimas 2 séries por 2 treinos seguidos? Sobe 2kg.</div>
+      </div>
+      <button class="reset-btn" onclick="resetChecks()">↺ Reiniciar checklist do treino</button>
+    </div>
+
+    <!-- ── FASE 2 ── -->
+    <div id="f2" class="fase-content-inner" style="display:none">
+      <div class="page-header"><h2>FASE 2 — INTENSIFICAÇÃO</h2><div class="ph-periodo">Agosto → Setembro · 8 semanas</div><div class="ph-obj">Objetivo: <strong>Continuar emagrecendo, aumentar intensidade.</strong><br>Meta: 85-88kg · Déficit ~400 kcal/dia</div></div>
+      <div class="cardio-banner"><strong>🔥 CARDIO — 25 MIN · 6.5KM/H</strong><p>Pequeno aumento de intensidade a partir de agosto</p></div>
+      <div class="treino-bloco"><div class="treino-bloco-title">AJUSTES DE CARGA</div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Supino Reto</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">8-10 reps</span><span class="badge b-peso">24-28kg</span></div><div class="ex-obs">Meta: terminar fase com 28kg dominado</div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Supino Inclinado</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">10 reps</span><span class="badge b-peso">21-24kg</span></div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Bíceps (todos)</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">12-14kg</span></div><div class="ex-obs">Rosca Scott: sobe barra para 16-18kg</div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Leg Press</div><div class="ex-badges"><span class="badge b-series">5 séries</span><span class="badge b-reps">10-12 reps</span><span class="badge b-peso">180-200kg</span></div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Puxadas (ambas)</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">8-10 reps</span><span class="badge b-peso">50-55kg</span></div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Ombros</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">12 reps</span><span class="badge b-peso">10kg / 14kg</span></div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Tríceps Corda</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">12-15 reps</span><span class="badge b-peso">55kg</span></div></div></div>
+      </div>
+      <div class="metas-grid"><div class="meta-item"><strong>Meta de Peso — Fase 2</strong>Final Setembro: 85-88kg (-4 a 5kg adicionais)</div><div class="meta-item"><strong>Novidade desta fase</strong>Compostos principais passam de 4 para 5 séries (supino, puxada, leg)</div></div>
+    </div>
+
+    <!-- ── FASE 3 ── -->
+    <div id="f3" class="fase-content-inner" style="display:none">
+      <div class="page-header"><h2>FASE 3 — FORÇA</h2><div class="ph-periodo">Outubro → Novembro · 8 semanas</div><div class="ph-obj">Objetivo: <strong>Definição + foco em força máxima.</strong><br>Meta: 82-85kg</div></div>
+      <div class="cardio-banner"><strong>🔥 CARDIO — 25-30 MIN · 6.5-7KM/H</strong><p>Pode adicionar 1 HIIT de 10 min por semana</p></div>
+      <div class="treino-bloco"><div class="treino-bloco-title">METAS DE CARGA</div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Supino Reto</div><div class="ex-badges"><span class="badge b-series">5 séries</span><span class="badge b-reps">6-8 reps</span><span class="badge b-peso">30-32kg</span></div><div class="ex-obs">Menos reps, mais peso — foco em força</div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Leg Press</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">8-10 reps</span><span class="badge b-peso">200-220kg</span></div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Puxada Alta</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">8 reps</span><span class="badge b-peso">55-60kg</span></div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Desenvolvimento Ombro</div><div class="ex-badges"><span class="badge b-series">4 séries</span><span class="badge b-reps">8-10 reps</span><span class="badge b-peso">16-18kg</span></div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Bíceps (todos)</div><div class="ex-badges"><span class="badge b-series">3 séries</span><span class="badge b-reps">8-10 reps</span><span class="badge b-peso">14-16kg</span></div></div></div>
+      </div>
+      <div class="metas-grid"><div class="meta-item"><strong>Meta de Peso — Fase 3</strong>Final Novembro: 82-85kg. Terá perdido ~12-15kg desde o início!</div><div class="meta-item"><strong>Esquema dos compostos</strong>5×5 nos compostos — menos reps, mais peso, mais força. Isolados: 3×10-12.</div></div>
+    </div>
+
+    <!-- ── FASE 4 ── -->
+    <div id="f4" class="fase-content-inner" style="display:none">
+      <div class="page-header"><h2>FASE 4 — CONSOLIDAÇÃO</h2><div class="ph-periodo">Dezembro · 4 semanas</div><div class="ph-obj">Objetivo: <strong>Consolidar, avaliar resultados e planejar 2027.</strong><br>Meta: ~82kg · Manutenção ou déficit leve (-200 kcal)</div></div>
+      <div class="treino-bloco"><div class="treino-bloco-title">DEZEMBRO</div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Mesmo treino da Fase 3</div><div class="ex-badges"><span class="badge b-series">Mantém cargas</span><span class="badge b-reps">Foca na forma</span></div><div class="ex-obs">Não aumenta mais peso. Executa cada rep perfeitamente</div></div></div>
+        <div class="ex-card"><div class="ex-body"><div class="ex-name">Cardio</div><div class="ex-badges"><span class="badge b-series">30 min</span><span class="badge b-reps">6.5-7km/h</span></div><div class="ex-obs">Dezembro tem festas — o importante é manter consistência</div></div></div>
+      </div>
+      <div class="metas-grid"><div class="meta-item"><strong>🏆 Resultado esperado — Dezembro</strong>~82kg perdidos (~15kg) · Força dobrada · Corpo definido · Hábito sólido</div><div class="meta-item"><strong>Próximos passos — 2027</strong>Com menos gordura, muda o foco para bulk limpo — os músculos aparecem de verdade</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ REGISTROS PAGE ════ -->
+<div class="page" id="page-reg">
+  <div class="scroll-body">
+
+    <!-- PESO -->
+    <div class="section-title">Peso corporal</div>
+    <div class="reg-section">
+      <div class="reg-title">⚖️ REGISTRO SEMANAL</div>
+      <div class="reg-row">
+        <input class="reg-input" id="peso-input" type="number" step="0.1" min="40" max="250" placeholder="Peso em kg (ex: 96.5)">
+        <button class="reg-add-btn" onclick="addPeso()">+ Anotar</button>
+      </div>
+      <div id="peso-list"><div class="reg-empty">Nenhum registro ainda. Anota toda semana!</div></div>
+    </div>
+
+    <!-- CARGA -->
+    <div class="section-title">Cargas por exercício</div>
+    <div class="reg-section">
+      <div class="reg-title">🏋️ REGISTRO DE CARGA</div>
+      <div class="reg-row">
+        <select class="reg-select" id="carga-ex">
+          <option value="">Seleciona exercício...</option>
+          <optgroup label="── TREINO A ──">
+            <option>Supino Reto Halter</option><option>Supino Inclinado Halter</option>
+            <option>Crucifixo Máquina</option><option>Rosca Direta c/ Giro</option>
+            <option>Rosca Martelo</option><option>Rosca Scott Barra W</option>
+          </optgroup>
+          <optgroup label="── TREINO B ──">
+            <option>Puxada Alta Aberta</option><option>Puxada Alta Triângulo</option>
+            <option>Remada Baixa Triângulo</option><option>Tríceps Corda</option>
+            <option>Tríceps Francês Corda</option>
+          </optgroup>
+          <optgroup label="── TREINO C ──">
+            <option>Leg Press</option><option>Cadeira Extensora</option>
+            <option>Cadeira Flexora</option><option>Panturrilha</option>
+            <option>Elevação Lateral</option><option>Elevação Frontal</option>
+            <option>Desenvolvimento Halter</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="reg-row">
+        <input class="reg-input" id="carga-input" type="number" step="0.5" min="1" placeholder="Carga usada (kg)">
+        <button class="reg-add-btn" onclick="addCarga()">+ Anotar</button>
+      </div>
+      <div id="carga-list"><div class="reg-empty">Nenhuma carga registrada. Anota após cada treino!</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════ INFO PAGE (Dieta + Regras) ════ -->
+<div class="page" id="page-info">
+  <div class="scroll-body">
+
+    <div class="section-title">Dieta</div>
+
+    <div class="info-card"><h4>✅ Proteína — O mais importante</h4><p>Você já está em 128-150g/dia. Está bom! Tenta manter no mínimo <strong>140g/dia</strong>. O ideal seria 155-175g, mas 140g já preserva músculo bem.</p></div>
+    <div class="info-card"><h4>💧 Hidratação</h4><p>Mínimo <strong>3L de água por dia</strong>. Creatina precisa de água. Água com chia/linhaça conta no total e aumenta saciedade.</p></div>
+    <div class="info-card"><h4>🌙 Fome à noite</h4><p>Lanche inteligente: iogurte grego natural, 2 ovos cozidos, ou água com chia. Um lanche de <strong>150-200 kcal</strong> não atrapalha o déficit.</p></div>
+    <div class="info-card"><h4>💊 Creatina</h4><p><strong>3-5g por dia</strong>, qualquer hora. Todos os dias, inclusive descanso. Continua até dezembro e além.</p></div>
+    <div class="info-card"><h4>📊 Calorias por fase</h4><p>
+      <strong>Fase 1 (Jun-Jul):</strong> 2.000 kcal/dia<br>
+      <strong>Fase 2 (Ago-Set):</strong> 2.000-2.200 kcal/dia<br>
+      <strong>Fase 3 (Out-Nov):</strong> 2.200-2.400 kcal/dia<br>
+      <strong>Fase 4 (Dez):</strong> 2.400-2.600 kcal/dia
+    </p></div>
+
+    <div class="section-title" style="margin-top:8px">Regras de ouro</div>
+
+    <div class="info-card"><h4>🔑 Regra 1 — Progressão de carga</h4><p>Conseguiu as reps com facilidade por 2 treinos seguidos? <strong>Sobe 2kg.</strong> Sem progressão = sem crescimento.</p></div>
+    <div class="info-card"><h4>🔑 Regra 2 — Déficit moderado</h4><p>Nunca abaixo de <strong>1.800 kcal</strong>. Déficit agressivo queima músculo. Devagar e consistente vence.</p></div>
+    <div class="info-card"><h4>🔑 Regra 3 — Sono</h4><p><strong>7-9 horas por noite.</strong> Músculo cresce dormindo. Sem sono, creatina e treino perdem eficácia.</p></div>
+    <div class="info-card"><h4>🔑 Regra 4 — Consistência > Perfeição</h4><p>Um dia ruim não arruína nada. <strong>Desistir arruína tudo.</strong> Se errar, volta no próximo treino.</p></div>
+    <div class="info-card"><h4>🔑 Regra 5 — Tendão de Aquiles</h4><p>Panturrilha leve e lenta. <strong>Dor = para.</strong> Uma lesão pode tirar você por meses — não vale o risco.</p></div>
+    <div class="info-card"><h4>📅 Deload</h4><p>A cada 8 semanas: <strong>1 semana com 50% do peso e metade das séries.</strong> O corpo precisa recuperar para crescer mais.</p></div>
+
+    <div class="metas-grid" style="margin-bottom:8px">
+      <div class="meta-item"><strong>🏁 Meta Final Dezembro</strong>~82kg · Força dobrada · Corpo definido · Hábito de treino para a vida</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showPage('home',this)">
+    <span class="nav-icon">🏠</span><span class="nav-lbl">Início</span>
+  </button>
+  <button class="nav-item" onclick="showPage('treino',this)">
+    <span class="nav-icon">🏋️</span><span class="nav-lbl">Treino</span>
+  </button>
+  <button class="nav-item" onclick="showPage('reg',this)">
+    <span class="nav-icon">📊</span><span class="nav-lbl">Registros</span>
+  </button>
+  <button class="nav-item" onclick="showPage('info',this)">
+    <span class="nav-icon">📋</span><span class="nav-lbl">Dieta</span>
+  </button>
+</nav>
+
+<script>
+'use strict';
+
+// ── CONFIG ──────────────────────────────────────────────
+const INICIO_PLANO = new Date('2026-06-01');
+const FIM_PLANO    = new Date('2026-12-31');
+const DIAS_TREINO  = [1,2,3,4]; // Seg, Ter, Qua, Qui
+
+const FASES = [
+  { label:'Fase 1', start:'2026-06-01', end:'2026-07-31' },
+  { label:'Fase 2', start:'2026-08-01', end:'2026-09-30' },
+  { label:'Fase 3', start:'2026-10-01', end:'2026-11-30' },
+  { label:'Fase 4', start:'2026-12-01', end:'2026-12-31' }
+];
+
+const TREINO_NOMES = {
+  1:{ nome:'TREINO A', sub:'Peito + Bíceps', icon:'💪', fase:'f1' },
+  2:{ nome:'TREINO B', sub:'Costas + Tríceps', icon:'🏋️', fase:'f1' },
+  3:{ nome:'TREINO C', sub:'Perna + Ombro', icon:'🦵', fase:'f1' },
+  4:{ nome:'TREINO A', sub:'Peito + Bíceps (2ª)', icon:'💪', fase:'f1' },
+  5:{ nome:'DESCANSO', sub:'Cardio leve — você merece!', icon:'🚶', fase:null },
+  6:{ nome:'DESCANSO', sub:'Recover — descanse bem', icon:'☀️', fase:null },
+  0:{ nome:'DESCANSO', sub:'Dia de recuperação', icon:'😴', fase:null }
+};
+
+const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+// ── STORAGE ─────────────────────────────────────────────
+function get(k,d){ try{ const v=localStorage.getItem(k); return v!=null?JSON.parse(v):d; }catch{ return d; } }
+function set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} }
+
+// ── DATES ───────────────────────────────────────────────
+function todayKey(){
+  const d=new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+// ── STREAK ──────────────────────────────────────────────
+function calcStreak(){
+  const dias=get('diasFeitos',[]);
+  if(!dias.length) return 0;
+  let streak=0, cur=new Date();
+  if(!dias.includes(todayKey())) cur.setDate(cur.getDate()-1);
+  for(let i=0;i<365;i++){
+    const k=`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
+    if(dias.includes(k)){ streak++; cur.setDate(cur.getDate()-1); } else break;
+  }
+  return streak;
+}
+
+function updateStreakUI(){
+  const s=calcStreak();
+  document.getElementById('hdr-streak').textContent=s;
+  document.getElementById('streak-txt').textContent=`${s} dias 🔥`;
+  document.getElementById('stat-treinos').textContent=get('diasFeitos',[]).length;
+}
+
+// ── HOJE ────────────────────────────────────────────────
+function initHoje(){
+  const dia=new Date().getDay();
+  const t=TREINO_NOMES[dia];
+  document.getElementById('hoje-emoji').textContent=t.icon;
+  document.getElementById('hoje-nome').textContent=t.nome;
+  document.getElementById('hoje-sub').textContent=t.sub;
+  const btn=document.getElementById('hoje-btn');
+  btn.style.display=t.fase?'block':'none';
+  // belt-and-suspenders: also wire up via addEventListener
+  btn.addEventListener('click', function(e){ e.stopPropagation(); irParaHoje(); });
+}
+
+function irParaHoje(){
+  // hide all pages
+  ['home','treino','reg','info'].forEach(id=>{
+    const el=document.getElementById('page-'+id);
+    if(el) el.classList.remove('active');
+  });
+  // show treino page
+  document.getElementById('page-treino').classList.add('active');
+  // update nav
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    const lbl=n.querySelector('.nav-lbl');
+    if(lbl&&lbl.textContent.trim()==='Treino') n.classList.add('active');
+  });
+  // show fase 1
+  document.querySelectorAll('.fase-content-inner').forEach(el=>{ el.style.display='none'; });
+  document.getElementById('f1').style.display='block';
+  document.querySelectorAll('.fase-tab').forEach((el,i)=>{ el.classList.toggle('active', i===0); });
+  window.scrollTo(0,0);
+}
+
+// ── SEMANA PROGRESS ─────────────────────────────────────
+function initProgress(){
+  const hoje=new Date();
+  const total=FIM_PLANO-INICIO_PLANO;
+  const passado=hoje-INICIO_PLANO;
+  const totalSem=Math.ceil(total/(7*86400000));
+  const semAtual=Math.max(1,Math.min(totalSem,Math.ceil(passado/(7*86400000))));
+  const pct=Math.max(0,Math.min(100,(passado/total)*100));
+  const restantes=Math.max(0,totalSem-semAtual);
+
+  document.getElementById('prog-semana').textContent=`Semana ${semAtual} de ${totalSem}`;
+  document.getElementById('prog-falta').textContent=`${restantes} sem. restantes`;
+  setTimeout(()=>{ document.getElementById('prog-fill').style.width=pct.toFixed(1)+'%'; },100);
+
+  const fasesEl=document.getElementById('prog-fases');
+  fasesEl.innerHTML=FASES.map(f=>{
+    const s=new Date(f.start), e=new Date(f.end);
+    const ativa=hoje>=s && hoje<=e;
+    return `<span class="fase-pill${ativa?' active-fase':''}">${f.label}</span>`;
+  }).join('');
+}
+
+// ── STAT PESO ───────────────────────────────────────────
+function updateStatPeso(){
+  const pesos=get('pesos',[]);
+  if(pesos.length) document.getElementById('stat-peso').textContent=pesos[0].val+'kg';
+}
+
+// ── CALENDÁRIO ──────────────────────────────────────────
+let calOffset=0;
+
+function renderCal(){
+  const dias=get('diasFeitos',[]);
+  const hoje=new Date();
+  const viewDate=new Date(hoje.getFullYear(), hoje.getMonth()+calOffset, 1);
+  const ano=viewDate.getFullYear(), mes=viewDate.getMonth();
+  const isHojeMes=(ano===hoje.getFullYear()&&mes===hoje.getMonth());
+
+  document.getElementById('cal-titulo').textContent=`${MESES[mes].toUpperCase()} ${ano}`;
+
+  const primeiroDow=new Date(ano,mes,1).getDay();
+  const ultimoDia=new Date(ano,mes+1,0).getDate();
+  const mesAntUltimo=new Date(ano,mes,0).getDate();
+  const grid=document.getElementById('cal-grid');
+  grid.innerHTML='';
+
+  for(let i=primeiroDow-1;i>=0;i--){
+    const c=document.createElement('div');
+    c.className='cal-day outro-mes';
+    c.textContent=mesAntUltimo-i;
+    grid.appendChild(c);
+  }
+
+  for(let d=1;d<=ultimoDia;d++){
+    const c=document.createElement('div');
+    const dk=`${ano}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dow=new Date(ano,mes,d).getDay();
+    const eTreino=DIAS_TREINO.includes(dow);
+    const eHoje=(isHojeMes&&d===hoje.getDate());
+    const feito=dias.includes(dk);
+    let cls='cal-day';
+    if(feito) cls+=' feito';
+    else if(eTreino) cls+=' treino-day';
+    else cls+=' descanso-day';
+    if(eHoje) cls+=' today';
+    c.className=cls; c.textContent=d;
+    c.setAttribute('data-key', dk);
+    c.onclick=()=>toggleDia(dk);
+    grid.appendChild(c);
+  }
+
+  const total=primeiroDow+ultimoDia;
+  const resto=total%7===0?0:7-(total%7);
+  for(let i=1;i<=resto;i++){
+    const c=document.createElement('div');
+    c.className='cal-day outro-mes'; c.textContent=i;
+    grid.appendChild(c);
+  }
+
+  const jaFez=dias.includes(todayKey());
+  const btn=document.getElementById('check-hoje-btn');
+  btn.disabled=jaFez;
+  btn.textContent=jaFez?'✓ JÁ MARCADO HOJE!':'✓ TREINEI HOJE';
+}
+
+function navCal(dir){ calOffset+=dir; renderCal(); }
+
+function toggleDia(dk){
+  const dias=get('diasFeitos',[]);
+  const idx=dias.indexOf(dk);
+  if(idx>=0){ dias.splice(idx,1); } else { dias.push(dk); }
+  set('diasFeitos',dias);
+  renderCal(); updateStreakUI();
+}
+
+function marcarHoje(){
+  const dias=get('diasFeitos',[]);
+  const k=todayKey();
+  if(!dias.includes(k)){ dias.push(k); set('diasFeitos',dias); }
+  renderCal(); updateStreakUI();
+}
+
+// ── DONE OVERLAY ────────────────────────────────────────
+function checkAllDone(){
+  const cards=[...document.querySelectorAll('#page-treino .ex-card')];
+  const total=cards.filter(c=>c.hasAttribute('onclick')).length;
+  const done=cards.filter(c=>c.classList.contains('done')&&c.hasAttribute('onclick')).length;
+  if(total>0&&done===total) document.getElementById('done-overlay').classList.add('show');
+}
+function closeDone(){ document.getElementById('done-overlay').classList.remove('show'); }
+
+// ── EXERCISE TOGGLE ─────────────────────────────────────
+function toggleEx(card){
+  card.classList.toggle('done');
+  setTimeout(checkAllDone,200);
+}
+function resetChecks(){
+  document.querySelectorAll('#page-treino .ex-card').forEach(c=>c.classList.remove('done'));
+}
+
+// ── FASE TABS ───────────────────────────────────────────
+function showFase(id,btn){
+  document.querySelectorAll('.fase-content-inner').forEach(el=>{ el.style.display='none'; });
+  document.querySelectorAll('.fase-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById(id).style.display='block';
+  if(btn) btn.classList.add('active');
+}
+
+// ── PAGE NAV ────────────────────────────────────────────
+function showPage(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── PESO ────────────────────────────────────────────────
+function addPeso(){
+  const v=parseFloat(document.getElementById('peso-input').value);
+  if(!v||v<40||v>250){ alert('Peso inválido!'); return; }
+  const pesos=get('pesos',[]);
+  pesos.unshift({val:v,date:new Date().toLocaleDateString('pt-BR'),ts:Date.now()});
+  set('pesos',pesos);
+  document.getElementById('peso-input').value='';
+  renderPesos(); updateStatPeso();
+}
+function delPeso(i){
+  const pesos=get('pesos',[]);
+  pesos.splice(i,1); set('pesos',pesos);
+  renderPesos(); updateStatPeso();
+}
+function renderPesos(){
+  const pesos=get('pesos',[]);
+  const el=document.getElementById('peso-list');
+  if(!pesos.length){ el.innerHTML='<div class="reg-empty">Nenhum registro ainda. Anota toda semana!</div>'; return; }
+  el.innerHTML=pesos.map((p,i)=>{
+    let diff='';
+    if(i<pesos.length-1){
+      const d=p.val-pesos[i+1].val;
+      const cls=d<0?'diff-down':'diff-up';
+      const s=d<0?'▼':'▲';
+      diff=`<span class="pe-diff ${cls}">${s} ${Math.abs(d).toFixed(1)}kg</span>`;
+    }
+    return `<div class="peso-entry">
+      <div><div class="pe-val">${p.val}kg</div><div class="pe-date">${p.date}</div></div>
+      <div style="display:flex;align-items:center;gap:8px">${diff}<button class="del-btn" onclick="delPeso(${i})">✕</button></div>
+    </div>`;
+  }).join('');
+}
+
+// ── CARGA ───────────────────────────────────────────────
+function addCarga(){
+  const ex=document.getElementById('carga-ex').value;
+  const v=parseFloat(document.getElementById('carga-input').value);
+  if(!ex){ alert('Seleciona o exercício!'); return; }
+  if(!v||v<1){ alert('Carga inválida!'); return; }
+  const cargas=get('cargas',[]);
+  cargas.unshift({ex,val:v,date:new Date().toLocaleDateString('pt-BR'),ts:Date.now()});
+  set('cargas',cargas);
+  document.getElementById('carga-input').value='';
+  document.getElementById('carga-ex').value='';
+  renderCargas();
+}
+function delCarga(i){
+  const cargas=get('cargas',[]);
+  cargas.splice(i,1); set('cargas',cargas);
+  renderCargas();
+}
+function renderCargas(){
+  const cargas=get('cargas',[]);
+  const el=document.getElementById('carga-list');
+  if(!cargas.length){ el.innerHTML='<div class="reg-empty">Nenhuma carga registrada. Anota após cada treino!</div>'; return; }
+  el.innerHTML=cargas.map((c,i)=>{
+    const prev=cargas.slice(i+1).find(x=>x.ex===c.ex);
+    let diff='';
+    if(prev){
+      const d=c.val-prev.val;
+      if(d!==0){
+        const cls=d>0?'diff-down':'diff-up';
+        const s=d>0?'▲':'▼';
+        diff=`<div class="ce-diff ${cls}">${s} ${Math.abs(d).toFixed(1)}kg</div>`;
+      }
+    }
+    return `<div class="carga-entry">
+      <div><div class="ce-ex">${c.ex}</div><div class="ce-date">${c.date}</div></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="text-align:right"><div class="ce-val">${c.val}kg</div>${diff}</div>
+        <button class="del-btn" onclick="delCarga(${i})">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── INIT ────────────────────────────────────────────────
+initHoje();
+initProgress();
+updateStreakUI();
+updateStatPeso();
+renderCal();
+renderPesos();
+renderCargas();
+</script>
+</body>
+</html>
