@@ -557,8 +557,132 @@ body::before {
 .leg-item { display:flex; align-items:center; gap:4px; font-size:0.65rem; color:var(--muted); }
 .leg-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
 
+/* ── HISTÓRICO ── */
+.hist-empty { font-size:0.82rem; color:var(--muted); text-align:center; padding:32px 0; font-style:italic; }
+.hist-item {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:var(--radius-sm); padding:14px;
+  margin-bottom:8px; display:flex; align-items:center; gap:12px;
+  cursor:pointer; transition:all 0.15s;
+}
+.hist-item:active { transform:scale(0.99); background:var(--card2); }
+.hist-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.hist-info { flex:1; min-width:0; }
+.hist-nome { font-size:0.9rem; font-weight:600; color:var(--text); }
+.hist-data { font-size:0.7rem; color:var(--muted); margin-top:2px; }
+.hist-arrow { color:var(--muted); font-size:0.9rem; }
+
+/* ── DETALHE TREINO ── */
+.detalhe-back {
+  display:flex; align-items:center; gap:8px;
+  background:transparent; border:none; color:var(--muted);
+  font-family:'Barlow',sans-serif; font-size:0.85rem;
+  cursor:pointer; padding:0; margin-bottom:14px;
+}
+.detalhe-back:active { color:var(--lime); }
+.detalhe-header {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:var(--radius); padding:16px; margin-bottom:12px;
+}
+.detalhe-tipo-dot {
+  width:10px; height:10px; border-radius:50%;
+  display:inline-block; margin-right:6px;
+}
+.detalhe-nome {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.6rem; font-weight:900; color:var(--lime);
+  letter-spacing:2px; line-height:1.1; margin-top:4px;
+}
+.detalhe-data { font-size:0.75rem; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:1px; }
+
+.detalhe-ex-card {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:var(--radius-sm); padding:12px 14px;
+  margin-bottom:7px; display:flex; align-items:center; justify-content:space-between;
+}
+.detalhe-ex-nome { font-size:0.88rem; font-weight:600; color:var(--text); }
+.detalhe-ex-carga {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.15rem; font-weight:700; color:var(--lime);
+  text-align:right;
+}
+.detalhe-ex-sem { font-size:0.72rem; color:var(--muted2); font-style:italic; text-align:right; }
+.detalhe-bloco-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; font-weight:800; letter-spacing:2px;
+  color:var(--orange); margin:12px 0 8px;
+  border-left:3px solid var(--orange); padding-left:10px;
+}
+.no-carga-banner {
+  background:rgba(255,90,31,0.07); border:1px solid rgba(255,90,31,0.2);
+  border-radius:var(--radius-sm); padding:12px; margin-bottom:12px;
+  font-size:0.78rem; color:#ff9966; text-align:center;
+}
+
 /* ── RESPONSIVE ── */
-@media (max-width: 360px) {/* ── RESPONSIVE ── */
+@media (max-width: 360px) {/* ── HISTÓRICO ── */
+.hist-empty { font-size:0.82rem; color:var(--muted); text-align:center; padding:32px 0; font-style:italic; }
+.hist-item {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:var(--radius-sm); padding:14px;
+  margin-bottom:8px; display:flex; align-items:center; gap:12px;
+  cursor:pointer; transition:all 0.15s;
+}
+.hist-item:active { transform:scale(0.99); background:var(--card2); }
+.hist-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.hist-info { flex:1; min-width:0; }
+.hist-nome { font-size:0.9rem; font-weight:600; color:var(--text); }
+.hist-data { font-size:0.7rem; color:var(--muted); margin-top:2px; }
+.hist-arrow { color:var(--muted); font-size:0.9rem; }
+
+/* ── DETALHE TREINO ── */
+.detalhe-back {
+  display:flex; align-items:center; gap:8px;
+  background:transparent; border:none; color:var(--muted);
+  font-family:'Barlow',sans-serif; font-size:0.85rem;
+  cursor:pointer; padding:0; margin-bottom:14px;
+}
+.detalhe-back:active { color:var(--lime); }
+.detalhe-header {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:var(--radius); padding:16px; margin-bottom:12px;
+}
+.detalhe-tipo-dot {
+  width:10px; height:10px; border-radius:50%;
+  display:inline-block; margin-right:6px;
+}
+.detalhe-nome {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.6rem; font-weight:900; color:var(--lime);
+  letter-spacing:2px; line-height:1.1; margin-top:4px;
+}
+.detalhe-data { font-size:0.75rem; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:1px; }
+
+.detalhe-ex-card {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:var(--radius-sm); padding:12px 14px;
+  margin-bottom:7px; display:flex; align-items:center; justify-content:space-between;
+}
+.detalhe-ex-nome { font-size:0.88rem; font-weight:600; color:var(--text); }
+.detalhe-ex-carga {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.15rem; font-weight:700; color:var(--lime);
+  text-align:right;
+}
+.detalhe-ex-sem { font-size:0.72rem; color:var(--muted2); font-style:italic; text-align:right; }
+.detalhe-bloco-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; font-weight:800; letter-spacing:2px;
+  color:var(--orange); margin:12px 0 8px;
+  border-left:3px solid var(--orange); padding-left:10px;
+}
+.no-carga-banner {
+  background:rgba(255,90,31,0.07); border:1px solid rgba(255,90,31,0.2);
+  border-radius:var(--radius-sm); padding:12px; margin-bottom:12px;
+  font-size:0.78rem; color:#ff9966; text-align:center;
+}
+
+/* ── RESPONSIVE ── */
 @media (max-width: 360px) {
   .hoje-nome { font-size:1.6rem; }
   .stat-val { font-size:1.6rem; }
@@ -926,19 +1050,39 @@ body::before {
   </div>
 </div>
 
+<!-- ════ HISTÓRICO PAGE ════ -->
+<div class="page" id="page-hist">
+  <div class="scroll-body">
+    <!-- LIST VIEW -->
+    <div id="hist-list-view">
+      <div class="section-title">Treinos registrados</div>
+      <div id="hist-list"></div>
+    </div>
+    <!-- DETAIL VIEW -->
+    <div id="hist-detail-view" style="display:none">
+      <button class="detalhe-back" onclick="showHistList()">&#8592; Voltar</button>
+      <div class="detalhe-header" id="det-header"></div>
+      <div id="det-body"></div>
+    </div>
+  </div>
+</div>
+
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="showPage('home',this)">
-    <span class="nav-icon">🏠</span><span class="nav-lbl">Início</span>
+    <span class="nav-icon">&#127968;</span><span class="nav-lbl">Início</span>
   </button>
   <button class="nav-item" onclick="showPage('treino',this)">
-    <span class="nav-icon">🏋️</span><span class="nav-lbl">Treino</span>
+    <span class="nav-icon">&#127947;</span><span class="nav-lbl">Treino</span>
+  </button>
+  <button class="nav-item" onclick="showPage('hist',this);renderHist()">
+    <span class="nav-icon">&#128196;</span><span class="nav-lbl">Histórico</span>
   </button>
   <button class="nav-item" onclick="showPage('reg',this)">
-    <span class="nav-icon">📊</span><span class="nav-lbl">Registros</span>
+    <span class="nav-icon">&#128202;</span><span class="nav-lbl">Dados</span>
   </button>
   <button class="nav-item" onclick="showPage('info',this)">
-    <span class="nav-icon">📋</span><span class="nav-lbl">Dieta</span>
+    <span class="nav-icon">&#128203;</span><span class="nav-lbl">Dieta</span>
   </button>
 </nav>
 
@@ -946,53 +1090,68 @@ body::before {
 'use strict';
 
 // ── CONFIG ──────────────────────────────────────────────
-const INICIO_PLANO = new Date('2026-06-01');
-const FIM_PLANO    = new Date('2026-12-31');
-const DIAS_TREINO  = [1,2,3,4];
+var INICIO_PLANO = new Date('2026-06-01');
+var FIM_PLANO    = new Date('2026-12-31');
+var DIAS_TREINO  = [1,2,3,4];
 
-const FASES = [
+var FASES = [
   { label:'Fase 1', start:'2026-06-01', end:'2026-07-31' },
   { label:'Fase 2', start:'2026-08-01', end:'2026-09-30' },
   { label:'Fase 3', start:'2026-10-01', end:'2026-11-30' },
   { label:'Fase 4', start:'2026-12-01', end:'2026-12-31' }
 ];
 
-const TREINO_NOMES = {
-  1:{ nome:'TREINO A', sub:'Peito + Biceps', icon:'\uD83D\uDCAA', fase:'f1' },
-  2:{ nome:'TREINO B', sub:'Costas + Triceps', icon:'\uD83C\uDFCB', fase:'f1' },
-  3:{ nome:'TREINO C', sub:'Perna + Ombro', icon:'\uD83E\uDDB5', fase:'f1' },
-  4:{ nome:'TREINO A', sub:'Peito + Biceps (2a)', icon:'\uD83D\uDCAA', fase:'f1' },
-  5:{ nome:'DESCANSO', sub:'Cardio leve', icon:'\uD83D\uDEB6', fase:null },
-  6:{ nome:'DESCANSO', sub:'Recover - descanse bem', icon:'\u2600', fase:null },
-  0:{ nome:'DESCANSO', sub:'Dia de recuperacao', icon:'\uD83D\uDE34', fase:null }
+var TREINO_NOMES = {
+  1:{ nome:'TREINO A', sub:'Peito + Biceps',         icon:'💪', fase:'f1' },
+  2:{ nome:'TREINO B', sub:'Costas + Triceps',        icon:'🏋', fase:'f1' },
+  3:{ nome:'TREINO C', sub:'Perna + Ombro',           icon:'🦵', fase:'f1' },
+  4:{ nome:'TREINO A', sub:'Peito + Biceps (2a vez)', icon:'💪', fase:'f1' },
+  5:{ nome:'DESCANSO', sub:'Cardio leve',             icon:'🚶', fase:null  },
+  6:{ nome:'DESCANSO', sub:'Descanse bem',            icon:'☀',  fase:null  },
+  0:{ nome:'DESCANSO', sub:'Dia de recuperacao',      icon:'😴', fase:null  }
 };
 
-const TIPO_CONFIG = {
-  'ac-a':           { cls:'tipo-ac-a',     ico:'\uD83D\uDCAA', label:'Treino A + Cardio' },
-  'ac-b':           { cls:'tipo-ac-b',     ico:'\uD83C\uDFCB', label:'Treino B + Cardio' },
-  'ac-c':           { cls:'tipo-ac-c',     ico:'\uD83E\uDDB5', label:'Treino C + Cardio' },
-  'cardio-esteira': { cls:'tipo-cardio',   ico:'\uD83C\uDFC3', label:'Esteira' },
-  'cardio-eliptico':{ cls:'tipo-cardio',   ico:'\uD83D\uDEB4', label:'Eliptico' },
-  'descanso':       { cls:'tipo-descanso', ico:'\uD83D\uDE34', label:'Descanso' }
+var TIPO_CONFIG = {
+  'ac-a':           { cls:'tipo-ac-a',     ico:'💪', label:'Treino A + Cardio' },
+  'ac-b':           { cls:'tipo-ac-b',     ico:'🏋', label:'Treino B + Cardio' },
+  'ac-c':           { cls:'tipo-ac-c',     ico:'🦵', label:'Treino C + Cardio' },
+  'cardio-esteira': { cls:'tipo-cardio',   ico:'🏃', label:'Esteira'           },
+  'cardio-eliptico':{ cls:'tipo-cardio',   ico:'🚴', label:'Eliptico'          },
+  'descanso':       { cls:'tipo-descanso', ico:'😴', label:'Descanso'          }
 };
 
-const MESES = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-const MESES_AB = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-const DIAS_SEM = ['Domingo','Segunda','Terca','Quarta','Quinta','Sexta','Sabado'];
+var TIPO_CORES = {
+  'ac-a':'#c8ff00', 'ac-b':'#00e5ff', 'ac-c':'#ff5a1f',
+  'cardio-esteira':'#a855f7', 'cardio-eliptico':'#a855f7', 'descanso':'#444'
+};
+
+var EXERCICIOS_TREINO = {
+  'ac-a': ['Supino Reto Halter','Supino Inclinado Halter','Crucifixo Maquina','Rosca Direta c Giro','Rosca Martelo','Rosca Scott Barra W'],
+  'ac-b': ['Puxada Alta Aberta','Puxada Alta Triangulo','Remada Baixa Triangulo','Triceps Corda','Triceps Frances Corda'],
+  'ac-c': ['Leg Press','Cadeira Extensora','Cadeira Flexora','Panturrilha','Elevacao Lateral','Elevacao Frontal','Desenvolvimento Halter'],
+  'cardio-esteira':[], 'cardio-eliptico':[], 'descanso':[]
+};
+
+var BLOCO1 = { 'ac-a':'PEITO', 'ac-b':'COSTAS', 'ac-c':'PERNA' };
+var BLOCO2 = { 'ac-a':'BICEPS', 'ac-b':'TRICEPS', 'ac-c':'OMBRO' };
+var SPLIT  = { 'ac-a':3, 'ac-b':3, 'ac-c':4 };
+
+var MESES    = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+var MESES_AB = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+var DIAS_SEM = ['Domingo','Segunda','Terca','Quarta','Quinta','Sexta','Sabado'];
 
 // ── STORAGE ─────────────────────────────────────────────
 function get(k,d){ try{ var v=localStorage.getItem(k); return v!=null?JSON.parse(v):d; }catch(e){ return d; } }
 function set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-
 function getDias(){ return get('diasTipo',{}); }
-function saveDias(obj){ set('diasTipo',obj); }
+function saveDias(o){ set('diasTipo',o); }
 
 // ── DATE UTILS ───────────────────────────────────────────
-function todayKey(){
-  var d=new Date();
-  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-}
 function pad(n){ return String(n).padStart(2,'0'); }
+function todayKey(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function ptToKey(pt){ if(!pt) return ''; var p=pt.split('/'); return p.length===3?p[2]+'-'+p[1]+'-'+p[0]:''; }
+function fmtDate(dk){ var d=new Date(dk+'T12:00:00'); return DIAS_SEM[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]+' '+d.getFullYear(); }
+function normEx(s){ return s?s.toLowerCase().replace(/[áàãâä]/g,'a').replace(/[éèêë]/g,'e').replace(/[íìîï]/g,'i').replace(/[óòõôö]/g,'o').replace(/[úùûü]/g,'u').replace(/ç/g,'c').replace(/[^a-z0-9]/g,''):''; }
 
 // ── STREAK ───────────────────────────────────────────────
 function calcStreak(){
@@ -1011,7 +1170,7 @@ function calcStreak(){
 function updateStreakUI(){
   var s=calcStreak();
   document.getElementById('hdr-streak').textContent=s;
-  document.getElementById('streak-txt').textContent=s+' dias \uD83D\uDD25';
+  document.getElementById('streak-txt').textContent=s+' dias 🔥';
   var dias=getDias();
   var total=Object.keys(dias).filter(function(k){ return dias[k]&&dias[k]!=='descanso'; }).length;
   document.getElementById('stat-treinos').textContent=total;
@@ -1030,15 +1189,15 @@ function initHoje(){
 }
 
 function irParaHoje(){
-  ['home','treino','reg','info'].forEach(function(id){
+  ['home','treino','reg','info','hist'].forEach(function(id){
     var el=document.getElementById('page-'+id);
     if(el) el.classList.remove('active');
   });
   document.getElementById('page-treino').classList.add('active');
   document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
   document.querySelectorAll('.nav-item').forEach(function(n){
-    var lbl=n.querySelector('.nav-lbl');
-    if(lbl&&lbl.textContent.trim()==='Treino') n.classList.add('active');
+    var l=n.querySelector('.nav-lbl');
+    if(l&&l.textContent.trim()==='Treino') n.classList.add('active');
   });
   document.querySelectorAll('.fase-content-inner').forEach(function(el){ el.style.display='none'; });
   document.getElementById('f1').style.display='block';
@@ -1046,7 +1205,16 @@ function irParaHoje(){
   window.scrollTo(0,0);
 }
 
-// ── SEMANA PROGRESS ─────────────────────────────────────
+// ── PAGE NAV ────────────────────────────────────────────
+function showPage(name,btn){
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
+  document.getElementById('page-'+name).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── PROGRESS ────────────────────────────────────────────
 function initProgress(){
   var hoje=new Date();
   var total=FIM_PLANO-INICIO_PLANO;
@@ -1054,19 +1222,17 @@ function initProgress(){
   var totalSem=Math.ceil(total/(7*86400000));
   var semAtual=Math.max(1,Math.min(totalSem,Math.ceil(passado/(7*86400000))));
   var pct=Math.max(0,Math.min(100,(passado/total)*100));
-  var restantes=Math.max(0,totalSem-semAtual);
+  var rest=Math.max(0,totalSem-semAtual);
   document.getElementById('prog-semana').textContent='Semana '+semAtual+' de '+totalSem;
-  document.getElementById('prog-falta').textContent=restantes+' sem. restantes';
+  document.getElementById('prog-falta').textContent=rest+' sem. restantes';
   setTimeout(function(){ document.getElementById('prog-fill').style.width=pct.toFixed(1)+'%'; },100);
   var fasesEl=document.getElementById('prog-fases');
   fasesEl.innerHTML=FASES.map(function(f){
-    var s=new Date(f.start), e=new Date(f.end);
-    var ativa=hoje>=s&&hoje<=e;
+    var s=new Date(f.start), e=new Date(f.end), ativa=hoje>=s&&hoje<=e;
     return '<span class="fase-pill'+(ativa?' active-fase':'')+'">' + f.label + '</span>';
   }).join('');
 }
 
-// ── STAT PESO ───────────────────────────────────────────
 function updateStatPeso(){
   var pesos=get('pesos',[]);
   if(pesos.length) document.getElementById('stat-peso').textContent=pesos[0].val+'kg';
@@ -1080,37 +1246,38 @@ function navCal(dir){ calOffset+=dir; renderCal(); }
 function renderCal(){
   var dias=getDias();
   var hoje=new Date();
-  var viewDate=new Date(hoje.getFullYear(), hoje.getMonth()+calOffset, 1);
-  var ano=viewDate.getFullYear(), mes=viewDate.getMonth();
+  var view=new Date(hoje.getFullYear(), hoje.getMonth()+calOffset, 1);
+  var ano=view.getFullYear(), mes=view.getMonth();
   var isHojeMes=(ano===hoje.getFullYear()&&mes===hoje.getMonth());
 
   document.getElementById('cal-titulo').textContent=MESES[mes].toUpperCase()+' '+ano;
 
-  var primeiroDow=new Date(ano,mes,1).getDay();
-  var ultimoDia=new Date(ano,mes+1,0).getDate();
-  var mesAntUltimo=new Date(ano,mes,0).getDate();
+  var firstDow=new Date(ano,mes,1).getDay();
+  var lastDay=new Date(ano,mes+1,0).getDate();
+  var prevLast=new Date(ano,mes,0).getDate();
   var grid=document.getElementById('cal-grid');
   grid.innerHTML='';
 
-  for(var i=primeiroDow-1;i>=0;i--){
+  // prev month filler
+  for(var i=firstDow-1;i>=0;i--){
     var c=document.createElement('div');
     c.className='cal-day outro-mes';
-    c.textContent=mesAntUltimo-i;
+    c.textContent=prevLast-i;
     grid.appendChild(c);
   }
 
-  for(var d=1;d<=ultimoDia;d++){
+  // current month days
+  for(var d=1;d<=lastDay;d++){
     var cell=document.createElement('div');
     var dk=ano+'-'+pad(mes+1)+'-'+pad(d);
     var dow=new Date(ano,mes,d).getDay();
-    var eTreino=DIAS_TREINO.indexOf(dow)>=0;
     var eHoje=(isHojeMes&&d===hoje.getDate());
     var tipo=dias[dk];
     var cfg=tipo?TIPO_CONFIG[tipo]:null;
     var cls='cal-day';
     if(cfg) cls+=' '+cfg.cls;
-    else if(eTreino) cls+=' treino-day';
-    else cls+=' descanso-day';
+    else if(dow===6) cls+=' descanso-day';
+    else cls+=' treino-day';
     if(eHoje) cls+=' today';
     cell.className=cls;
     if(cfg){
@@ -1118,13 +1285,14 @@ function renderCal(){
     } else {
       cell.textContent=d;
     }
-    (function(key){ cell.addEventListener('click', function(){ openModal(key); }); })(dk);
+    (function(key){ cell.addEventListener('click',function(){ openModal(key); }); })(dk);
     grid.appendChild(cell);
   }
 
-  var totalC=primeiroDow+ultimoDia;
-  var resto=totalC%7===0?0:7-(totalC%7);
-  for(var j=1;j<=resto;j++){
+  // next month filler
+  var totalCells=firstDow+lastDay;
+  var extra=totalCells%7===0?0:7-(totalCells%7);
+  for(var j=1;j<=extra;j++){
     var ec=document.createElement('div');
     ec.className='cal-day outro-mes'; ec.textContent=j;
     grid.appendChild(ec);
@@ -1135,7 +1303,7 @@ function renderCal(){
   var btn=document.getElementById('check-hoje-btn');
   btn.disabled=jaFez;
   var cfg2=dias[tk]?TIPO_CONFIG[dias[tk]]:null;
-  btn.textContent=jaFez?('\u2713 '+(cfg2?cfg2.label:'FEITO HOJE')):'\u2713 MARCAR HOJE';
+  btn.textContent=jaFez?('✓ '+(cfg2?cfg2.label:'FEITO HOJE')):'✓ MARCAR HOJE';
 }
 
 // ── MODAL ───────────────────────────────────────────────
@@ -1159,28 +1327,21 @@ function openModal(dk){
   document.getElementById('modal-dia').classList.add('show');
 }
 
-function selectOpt(el, tipo){
+function selectOpt(el,tipo){
   document.querySelectorAll('.modal-opt').forEach(function(o){ o.classList.remove('selected'); });
-  el.classList.add('selected');
-  _selectedTipo=tipo;
+  el.classList.add('selected'); _selectedTipo=tipo;
 }
 
 function saveDia(){
   if(!_selectedTipo||!_modalKey){ closeModal(); return; }
-  var dias=getDias();
-  dias[_modalKey]=_selectedTipo;
-  saveDias(dias);
-  closeModal();
-  renderCal(); updateStreakUI();
+  var dias=getDias(); dias[_modalKey]=_selectedTipo; saveDias(dias);
+  closeModal(); renderCal(); updateStreakUI();
 }
 
 function clearDia(){
   if(!_modalKey) return;
-  var dias=getDias();
-  delete dias[_modalKey];
-  saveDias(dias);
-  closeModal();
-  renderCal(); updateStreakUI();
+  var dias=getDias(); delete dias[_modalKey]; saveDias(dias);
+  closeModal(); renderCal(); updateStreakUI();
 }
 
 function closeModal(){
@@ -1188,13 +1349,126 @@ function closeModal(){
   _modalKey=null; _selectedTipo=null;
 }
 
-function modalOutsideClick(e){
-  if(e.target===document.getElementById('modal-dia')) closeModal();
-}
-
+function modalOutsideClick(e){ if(e.target===document.getElementById('modal-dia')) closeModal(); }
 function marcarHoje(){ openModal(todayKey()); }
 
-// ── DONE OVERLAY ────────────────────────────────────────
+// ── HISTÓRICO ───────────────────────────────────────────
+function renderHist(){
+  showHistList();
+  var dias=getDias();
+  var keys=Object.keys(dias).filter(function(k){ return dias[k]&&dias[k]!=='descanso'; });
+  keys.sort(function(a,b){ return a>b?-1:1; });
+  var el=document.getElementById('hist-list');
+  if(!keys.length){
+    el.innerHTML='<div class="hist-empty">Nenhum treino registrado ainda.<br>Marca seus treinos no calendario!</div>';
+    return;
+  }
+  var html='';
+  keys.forEach(function(dk){
+    var tipo=dias[dk];
+    var cfg=TIPO_CONFIG[tipo]; if(!cfg) return;
+    var cor=TIPO_CORES[tipo]||'#666';
+    var cargas=get('cargas',[]);
+    var temCarga=cargas.some(function(c){ return ptToKey(c.date)===dk; });
+    var badge=temCarga?'<span style="font-size:0.65rem;color:#c8ff00;margin-left:6px;">● com cargas</span>':'';
+    var dataFmt=fmtDate(dk);
+    html+='<div class="hist-item" data-dk="'+dk+'">';
+    html+='<div class="hist-dot" style="background:'+cor+'"></div>';
+    html+='<div class="hist-info">';
+    html+='<div class="hist-nome">'+cfg.ico+' '+cfg.label+badge+'</div>';
+    html+='<div class="hist-data">'+dataFmt+'</div>';
+    html+='</div>';
+    html+='<div class="hist-arrow">›</div>';
+    html+='</div>';
+  });
+  el.innerHTML=html;
+  // add click listeners after setting innerHTML
+  document.querySelectorAll('.hist-item[data-dk]').forEach(function(item){
+    item.addEventListener('click',function(){ showDetalhe(this.getAttribute('data-dk')); });
+  });
+}
+
+function showHistList(){
+  document.getElementById('hist-list-view').style.display='block';
+  document.getElementById('hist-detail-view').style.display='none';
+}
+
+function showDetalhe(dk){
+  var dias=getDias();
+  var tipo=dias[dk]; if(!tipo) return;
+  var cfg=TIPO_CONFIG[tipo]; if(!cfg) return;
+  var cor=TIPO_CORES[tipo]||'#666';
+  var cargas=get('cargas',[]);
+  var cargasDoDia=cargas.filter(function(c){ return ptToKey(c.date)===dk; });
+
+  // Build header
+  var hdr='';
+  hdr+='<div><span class="detalhe-tipo-dot" style="background:'+cor+'"></span>';
+  hdr+='<span style="font-size:0.72rem;color:#666;text-transform:uppercase;letter-spacing:1px;">'+cfg.label+'</span></div>';
+  hdr+='<div class="detalhe-nome">'+cfg.label.toUpperCase()+'</div>';
+  hdr+='<div class="detalhe-data">'+fmtDate(dk)+'</div>';
+  document.getElementById('det-header').innerHTML=hdr;
+
+  // Build body
+  var body='';
+  var exs=EXERCICIOS_TREINO[tipo]||[];
+
+  if(!cargasDoDia.length&&exs.length>0){
+    body+='<div class="no-carga-banner">Nenhuma carga registrada neste dia. Use a aba Dados para registrar!</div>';
+  }
+
+  if(exs.length===0){
+    body+='<div class="detalhe-bloco-title">CARDIO</div>';
+    body+='<div class="detalhe-ex-card">';
+    body+='<div class="detalhe-ex-nome">'+(tipo==='cardio-esteira'?'Esteira · 20 min · 6km/h':'Eliptico · 30 min')+'</div>';
+    body+='<div></div></div>';
+  } else {
+    var sp=SPLIT[tipo]||exs.length;
+    var b1=BLOCO1[tipo]||'', b2=BLOCO2[tipo]||'';
+    body+='<div class="detalhe-bloco-title">'+b1+'</div>';
+    for(var i=0;i<sp&&i<exs.length;i++){
+      body+=buildExCard(exs[i],cargasDoDia,dk,cargas);
+    }
+    if(b2){
+      body+='<div class="detalhe-bloco-title">'+b2+'</div>';
+      for(var j=sp;j<exs.length;j++){
+        body+=buildExCard(exs[j],cargasDoDia,dk,cargas);
+      }
+    }
+    body+='<div class="detalhe-bloco-title">CARDIO</div>';
+    body+='<div class="detalhe-ex-card">';
+    body+='<div class="detalhe-ex-nome">Esteira · 20 min · 6km/h</div>';
+    body+='<div></div></div>';
+  }
+
+  document.getElementById('det-body').innerHTML=body;
+  document.getElementById('hist-list-view').style.display='none';
+  document.getElementById('hist-detail-view').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function buildExCard(nome,cargasDoDia,dk,todasCargas){
+  var hoje=cargasDoDia.find(function(c){ return normEx(c.ex)===normEx(nome); });
+  var ant=todasCargas.find(function(c){ return normEx(c.ex)===normEx(nome)&&ptToKey(c.date)!==dk; });
+  var right='';
+  if(hoje){
+    var diffHtml='';
+    if(ant){
+      var dif=hoje.val-ant.val;
+      if(dif!==0){
+        var sinal=dif>0?'▲':'▼';
+        var cls=dif>0?'diff-down':'diff-up';
+        diffHtml='<span class="'+cls+'" style="font-size:0.7rem">'+sinal+' '+Math.abs(dif).toFixed(1)+'kg</span>';
+      }
+    }
+    right='<div><div class="detalhe-ex-carga">'+hoje.val+'kg '+diffHtml+'</div></div>';
+  } else {
+    right='<div class="detalhe-ex-sem">sem registro</div>';
+  }
+  return '<div class="detalhe-ex-card"><div class="detalhe-ex-nome">'+nome+'</div>'+right+'</div>';
+}
+
+// ── TREINO CHECKS ───────────────────────────────────────
 function checkAllDone(){
   var cards=[].slice.call(document.querySelectorAll('#page-treino .ex-card[onclick]'));
   if(!cards.length) return;
@@ -1202,12 +1476,8 @@ function checkAllDone(){
   if(done.length===cards.length) document.getElementById('done-overlay').classList.add('show');
 }
 function closeDone(){ document.getElementById('done-overlay').classList.remove('show'); }
-
-// ── EXERCISE TOGGLE ─────────────────────────────────────
 function toggleEx(card){ card.classList.toggle('done'); setTimeout(checkAllDone,200); }
-function resetChecks(){
-  document.querySelectorAll('#page-treino .ex-card').forEach(function(c){ c.classList.remove('done'); });
-}
+function resetChecks(){ document.querySelectorAll('#page-treino .ex-card').forEach(function(c){ c.classList.remove('done'); }); }
 
 // ── FASE TABS ───────────────────────────────────────────
 function showFase(id,btn){
@@ -1215,15 +1485,6 @@ function showFase(id,btn){
   document.querySelectorAll('.fase-tab').forEach(function(el){ el.classList.remove('active'); });
   document.getElementById(id).style.display='block';
   if(btn) btn.classList.add('active');
-}
-
-// ── PAGE NAV ────────────────────────────────────────────
-function showPage(name,btn){
-  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
-  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
-  document.getElementById('page-'+name).classList.add('active');
-  if(btn) btn.classList.add('active');
-  window.scrollTo(0,0);
 }
 
 // ── PESO ────────────────────────────────────────────────
@@ -1237,23 +1498,28 @@ function addPeso(){
   renderPesos(); updateStatPeso();
 }
 function delPeso(i){
-  var pesos=get('pesos',[]); pesos.splice(i,1); set('pesos',pesos);
+  var p=get('pesos',[]); p.splice(i,1); set('pesos',p);
   renderPesos(); updateStatPeso();
 }
 function renderPesos(){
   var pesos=get('pesos',[]);
   var el=document.getElementById('peso-list');
   if(!pesos.length){ el.innerHTML='<div class="reg-empty">Nenhum registro ainda. Anota toda semana!</div>'; return; }
-  el.innerHTML=pesos.map(function(p,i){
+  var html='';
+  pesos.forEach(function(p,i){
     var diff='';
     if(i<pesos.length-1){
       var d=p.val-pesos[i+1].val;
       var cls=d<0?'diff-down':'diff-up';
-      var s=d<0?'\u25BC':'\u25B2';
+      var s=d<0?'▼':'▲';
       diff='<span class="pe-diff '+cls+'">'+s+' '+Math.abs(d).toFixed(1)+'kg</span>';
     }
-    return '<div class="peso-entry"><div><div class="pe-val">'+p.val+'kg</div><div class="pe-date">'+p.date+'</div></div><div style="display:flex;align-items:center;gap:8px">'+diff+'<button class="del-btn" onclick="delPeso('+i+')">\u2715</button></div></div>';
-  }).join('');
+    html+='<div class="peso-entry">';
+    html+='<div><div class="pe-val">'+p.val+'kg</div><div class="pe-date">'+p.date+'</div></div>';
+    html+='<div style="display:flex;align-items:center;gap:8px">'+diff;
+    html+='<button class="del-btn" onclick="delPeso('+i+')">✕</button></div></div>';
+  });
+  el.innerHTML=html;
 }
 
 // ── CARGA ───────────────────────────────────────────────
@@ -1270,26 +1536,32 @@ function addCarga(){
   renderCargas();
 }
 function delCarga(i){
-  var cargas=get('cargas',[]); cargas.splice(i,1); set('cargas',cargas);
+  var c=get('cargas',[]); c.splice(i,1); set('cargas',c);
   renderCargas();
 }
 function renderCargas(){
   var cargas=get('cargas',[]);
   var el=document.getElementById('carga-list');
   if(!cargas.length){ el.innerHTML='<div class="reg-empty">Nenhuma carga registrada. Anota apos cada treino!</div>'; return; }
-  el.innerHTML=cargas.map(function(c,i){
+  var html='';
+  cargas.forEach(function(c,i){
     var prev=cargas.slice(i+1).find(function(x){ return x.ex===c.ex; });
     var diff='';
     if(prev){
       var d=c.val-prev.val;
       if(d!==0){
         var cls=d>0?'diff-down':'diff-up';
-        var s=d>0?'\u25B2':'\u25BC';
+        var s=d>0?'▲':'▼';
         diff='<div class="ce-diff '+cls+'">'+s+' '+Math.abs(d).toFixed(1)+'kg</div>';
       }
     }
-    return '<div class="carga-entry"><div><div class="ce-ex">'+c.ex+'</div><div class="ce-date">'+c.date+'</div></div><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div class="ce-val">'+c.val+'kg</div>'+diff+'</div><button class="del-btn" onclick="delCarga('+i+')">\u2715</button></div></div>';
-  }).join('');
+    html+='<div class="carga-entry">';
+    html+='<div><div class="ce-ex">'+c.ex+'</div><div class="ce-date">'+c.date+'</div></div>';
+    html+='<div style="display:flex;align-items:center;gap:8px">';
+    html+='<div style="text-align:right"><div class="ce-val">'+c.val+'kg</div>'+diff+'</div>';
+    html+='<button class="del-btn" onclick="delCarga('+i+')">✕</button></div></div>';
+  });
+  el.innerHTML=html;
 }
 
 // ── INIT ────────────────────────────────────────────────
