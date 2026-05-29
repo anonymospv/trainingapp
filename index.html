@@ -475,7 +475,90 @@ body::before {
 .info-card p { font-size:0.84rem; color:var(--text); line-height:1.6; }
 .info-card p strong { color:var(--lime); }
 
+/* ── CAL DAY TYPES ── */
+.cal-day.tipo-ac-a { background: var(--lime); color:#000; font-weight:700; border-color:var(--lime); box-shadow:0 0 10px rgba(200,255,0,0.3); }
+.cal-day.tipo-ac-b { background: #00e5ff; color:#000; font-weight:700; border-color:#00e5ff; box-shadow:0 0 10px rgba(0,229,255,0.3); }
+.cal-day.tipo-ac-c { background: #ff5a1f; color:#fff; font-weight:700; border-color:#ff5a1f; box-shadow:0 0 10px rgba(255,90,31,0.3); }
+.cal-day.tipo-cardio { background: #a855f7; color:#fff; font-weight:700; border-color:#a855f7; box-shadow:0 0 10px rgba(168,85,247,0.3); }
+.cal-day.tipo-descanso { background: var(--card2); color:var(--muted); border-color:var(--border2); }
+
+/* ── CAL DAY ICON ── */
+.cal-day .day-num { display:block; line-height:1; }
+.cal-day .day-ico { display:block; font-size:0.55rem; line-height:1; margin-top:1px; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(0,0,0,0.75); backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  align-items:flex-end; justify-content:center;
+  padding-bottom: var(--safe-bot);
+}
+.modal-overlay.show { display:flex; animation:fadeUp 0.25s ease; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+.modal-box {
+  background: var(--surface); border:1px solid var(--border2);
+  border-radius:20px 20px 0 0; padding:20px 16px;
+  width:100%; max-width:480px;
+}
+.modal-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.1rem; font-weight:800; letter-spacing:2px;
+  color:var(--text); margin-bottom:4px; text-align:center;
+}
+.modal-date { font-size:0.72rem; color:var(--muted); text-align:center; margin-bottom:16px; text-transform:uppercase; letter-spacing:1px; }
+
+.modal-section-lbl {
+  font-size:0.65rem; color:var(--muted); text-transform:uppercase;
+  letter-spacing:2px; margin-bottom:8px; margin-top:12px;
+}
+.modal-opts { display:grid; gap:8px; }
+.modal-opt {
+  display:flex; align-items:center; gap:12px;
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:var(--radius-sm); padding:13px 14px;
+  cursor:pointer; transition:all 0.15s;
+}
+.modal-opt:active { transform:scale(0.98); }
+.modal-opt.selected { border-color:var(--lime); background:rgba(200,255,0,0.07); }
+.modal-opt-dot {
+  width:12px; height:12px; border-radius:50%; flex-shrink:0;
+}
+.modal-opt-text { flex:1; }
+.modal-opt-name { font-size:0.88rem; font-weight:600; color:var(--text); }
+.modal-opt-sub { font-size:0.7rem; color:var(--muted); margin-top:2px; }
+
+.modal-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; }
+.modal-cancel {
+  background:transparent; border:1px solid var(--border2); color:var(--muted);
+  border-radius:var(--radius-sm); padding:12px;
+  font-family:'Barlow',sans-serif; font-size:0.85rem; cursor:pointer;
+}
+.modal-save {
+  background:var(--lime); color:#000; border:none;
+  border-radius:var(--radius-sm); padding:12px;
+  font-family:'Barlow Condensed',sans-serif; font-weight:800;
+  font-size:0.95rem; letter-spacing:2px; cursor:pointer;
+  transition:opacity 0.15s;
+}
+.modal-save:active { opacity:0.8; }
+.modal-clear {
+  background:transparent; border:1px solid #3a1a1a; color:#ff7070;
+  border-radius:var(--radius-sm); padding:10px;
+  font-family:'Barlow',sans-serif; font-size:0.78rem;
+  cursor:pointer; margin-top:8px; width:100%; text-align:center;
+}
+
+/* ── CAL LEGEND ── */
+.cal-legend {
+  display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; justify-content:center;
+}
+.leg-item { display:flex; align-items:center; gap:4px; font-size:0.65rem; color:var(--muted); }
+.leg-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
 /* ── RESPONSIVE ── */
+@media (max-width: 360px) {/* ── RESPONSIVE ── */
 @media (max-width: 360px) {
   .hoje-nome { font-size:1.6rem; }
   .stat-val { font-size:1.6rem; }
@@ -564,6 +647,13 @@ body::before {
       <button class="check-btn-grande" id="check-hoje-btn" onclick="marcarHoje()">✓ TREINEI HOJE</button>
       <div class="streak-mini">
         Sequência atual: <strong id="streak-txt">0 dias 🔥</strong>
+      </div>
+      <div class="cal-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:var(--lime)"></div>Treino A</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#00e5ff"></div>Treino B</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#ff5a1f"></div>Treino C</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#a855f7"></div>Cardio</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--muted2)"></div>Descanso</div>
       </div>
     </div>
 
@@ -767,6 +857,75 @@ body::before {
   </div>
 </div>
 
+<!-- MODAL DIA -->
+<div class="modal-overlay" id="modal-dia" onclick="modalOutsideClick(event)">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-title" id="modal-title">O QUE FEZ HOJE?</div>
+    <div class="modal-date" id="modal-date">Quarta-feira, 28 Mai</div>
+
+    <div class="modal-section-lbl">💪 Musculação + Cardio</div>
+    <div class="modal-opts">
+      <div class="modal-opt" onclick="selectOpt(this,'ac-a')" data-tipo="ac-a">
+        <div class="modal-opt-dot" style="background:var(--lime)"></div>
+        <div class="modal-opt-text">
+          <div class="modal-opt-name">Treino A + Cardio</div>
+          <div class="modal-opt-sub">Peito + Bíceps · Esteira 20 min</div>
+        </div>
+      </div>
+      <div class="modal-opt" onclick="selectOpt(this,'ac-b')" data-tipo="ac-b">
+        <div class="modal-opt-dot" style="background:#00e5ff"></div>
+        <div class="modal-opt-text">
+          <div class="modal-opt-name">Treino B + Cardio</div>
+          <div class="modal-opt-sub">Costas + Tríceps · Esteira 20 min</div>
+        </div>
+      </div>
+      <div class="modal-opt" onclick="selectOpt(this,'ac-c')" data-tipo="ac-c">
+        <div class="modal-opt-dot" style="background:#ff5a1f"></div>
+        <div class="modal-opt-text">
+          <div class="modal-opt-name">Treino C + Cardio</div>
+          <div class="modal-opt-sub">Perna + Ombro · Esteira 20 min</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section-lbl">🚴 Só Cardio</div>
+    <div class="modal-opts">
+      <div class="modal-opt" onclick="selectOpt(this,'cardio-esteira')" data-tipo="cardio-esteira">
+        <div class="modal-opt-dot" style="background:#a855f7"></div>
+        <div class="modal-opt-text">
+          <div class="modal-opt-name">Esteira</div>
+          <div class="modal-opt-sub">Cardio 20 min · 6km/h</div>
+        </div>
+      </div>
+      <div class="modal-opt" onclick="selectOpt(this,'cardio-eliptico')" data-tipo="cardio-eliptico">
+        <div class="modal-opt-dot" style="background:#a855f7"></div>
+        <div class="modal-opt-text">
+          <div class="modal-opt-name">Elíptico</div>
+          <div class="modal-opt-sub">Cardio 30 min · Sexta e Domingo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section-lbl">😴 Descanso</div>
+    <div class="modal-opts">
+      <div class="modal-opt" onclick="selectOpt(this,'descanso')" data-tipo="descanso">
+        <div class="modal-opt-dot" style="background:var(--muted)"></div>
+        <div class="modal-opt-text">
+          <div class="modal-opt-name">Dia de Descanso</div>
+          <div class="modal-opt-sub">Recuperação — você merece!</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="modal-clear" id="modal-clear" onclick="clearDia()" style="display:none">✕ Remover registro deste dia</button>
+
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="modal-save" onclick="saveDia()">SALVAR</button>
+    </div>
+  </div>
+</div>
+
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="showPage('home',this)">
@@ -789,7 +948,7 @@ body::before {
 // ── CONFIG ──────────────────────────────────────────────
 const INICIO_PLANO = new Date('2026-06-01');
 const FIM_PLANO    = new Date('2026-12-31');
-const DIAS_TREINO  = [1,2,3,4]; // Seg, Ter, Qua, Qui
+const DIAS_TREINO  = [1,2,3,4];
 
 const FASES = [
   { label:'Fase 1', start:'2026-06-01', end:'2026-07-31' },
@@ -799,292 +958,337 @@ const FASES = [
 ];
 
 const TREINO_NOMES = {
-  1:{ nome:'TREINO A', sub:'Peito + Bíceps', icon:'💪', fase:'f1' },
-  2:{ nome:'TREINO B', sub:'Costas + Tríceps', icon:'🏋️', fase:'f1' },
-  3:{ nome:'TREINO C', sub:'Perna + Ombro', icon:'🦵', fase:'f1' },
-  4:{ nome:'TREINO A', sub:'Peito + Bíceps (2ª)', icon:'💪', fase:'f1' },
-  5:{ nome:'DESCANSO', sub:'Cardio leve — você merece!', icon:'🚶', fase:null },
-  6:{ nome:'DESCANSO', sub:'Recover — descanse bem', icon:'☀️', fase:null },
-  0:{ nome:'DESCANSO', sub:'Dia de recuperação', icon:'😴', fase:null }
+  1:{ nome:'TREINO A', sub:'Peito + Biceps', icon:'\uD83D\uDCAA', fase:'f1' },
+  2:{ nome:'TREINO B', sub:'Costas + Triceps', icon:'\uD83C\uDFCB', fase:'f1' },
+  3:{ nome:'TREINO C', sub:'Perna + Ombro', icon:'\uD83E\uDDB5', fase:'f1' },
+  4:{ nome:'TREINO A', sub:'Peito + Biceps (2a)', icon:'\uD83D\uDCAA', fase:'f1' },
+  5:{ nome:'DESCANSO', sub:'Cardio leve', icon:'\uD83D\uDEB6', fase:null },
+  6:{ nome:'DESCANSO', sub:'Recover - descanse bem', icon:'\u2600', fase:null },
+  0:{ nome:'DESCANSO', sub:'Dia de recuperacao', icon:'\uD83D\uDE34', fase:null }
 };
 
-const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const TIPO_CONFIG = {
+  'ac-a':           { cls:'tipo-ac-a',     ico:'\uD83D\uDCAA', label:'Treino A + Cardio' },
+  'ac-b':           { cls:'tipo-ac-b',     ico:'\uD83C\uDFCB', label:'Treino B + Cardio' },
+  'ac-c':           { cls:'tipo-ac-c',     ico:'\uD83E\uDDB5', label:'Treino C + Cardio' },
+  'cardio-esteira': { cls:'tipo-cardio',   ico:'\uD83C\uDFC3', label:'Esteira' },
+  'cardio-eliptico':{ cls:'tipo-cardio',   ico:'\uD83D\uDEB4', label:'Eliptico' },
+  'descanso':       { cls:'tipo-descanso', ico:'\uD83D\uDE34', label:'Descanso' }
+};
+
+const MESES = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const MESES_AB = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const DIAS_SEM = ['Domingo','Segunda','Terca','Quarta','Quinta','Sexta','Sabado'];
 
 // ── STORAGE ─────────────────────────────────────────────
-function get(k,d){ try{ const v=localStorage.getItem(k); return v!=null?JSON.parse(v):d; }catch{ return d; } }
-function set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} }
+function get(k,d){ try{ var v=localStorage.getItem(k); return v!=null?JSON.parse(v):d; }catch(e){ return d; } }
+function set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 
-// ── DATES ───────────────────────────────────────────────
+function getDias(){ return get('diasTipo',{}); }
+function saveDias(obj){ set('diasTipo',obj); }
+
+// ── DATE UTILS ───────────────────────────────────────────
 function todayKey(){
-  const d=new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  var d=new Date();
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 }
+function pad(n){ return String(n).padStart(2,'0'); }
 
-// ── STREAK ──────────────────────────────────────────────
+// ── STREAK ───────────────────────────────────────────────
 function calcStreak(){
-  const dias=get('diasFeitos',[]);
-  if(!dias.length) return 0;
-  let streak=0, cur=new Date();
-  if(!dias.includes(todayKey())) cur.setDate(cur.getDate()-1);
-  for(let i=0;i<365;i++){
-    const k=`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
-    if(dias.includes(k)){ streak++; cur.setDate(cur.getDate()-1); } else break;
+  var dias=getDias();
+  var keys=Object.keys(dias).filter(function(k){ return dias[k]&&dias[k]!=='descanso'; });
+  if(!keys.length) return 0;
+  var streak=0, cur=new Date(), tk=todayKey();
+  if(keys.indexOf(tk)<0) cur.setDate(cur.getDate()-1);
+  for(var i=0;i<365;i++){
+    var k=cur.getFullYear()+'-'+pad(cur.getMonth()+1)+'-'+pad(cur.getDate());
+    if(keys.indexOf(k)>=0){ streak++; cur.setDate(cur.getDate()-1); } else break;
   }
   return streak;
 }
 
 function updateStreakUI(){
-  const s=calcStreak();
+  var s=calcStreak();
   document.getElementById('hdr-streak').textContent=s;
-  document.getElementById('streak-txt').textContent=`${s} dias 🔥`;
-  document.getElementById('stat-treinos').textContent=get('diasFeitos',[]).length;
+  document.getElementById('streak-txt').textContent=s+' dias \uD83D\uDD25';
+  var dias=getDias();
+  var total=Object.keys(dias).filter(function(k){ return dias[k]&&dias[k]!=='descanso'; }).length;
+  document.getElementById('stat-treinos').textContent=total;
 }
 
 // ── HOJE ────────────────────────────────────────────────
 function initHoje(){
-  const dia=new Date().getDay();
-  const t=TREINO_NOMES[dia];
+  var dia=new Date().getDay();
+  var t=TREINO_NOMES[dia];
   document.getElementById('hoje-emoji').textContent=t.icon;
   document.getElementById('hoje-nome').textContent=t.nome;
   document.getElementById('hoje-sub').textContent=t.sub;
-  const btn=document.getElementById('hoje-btn');
+  var btn=document.getElementById('hoje-btn');
   btn.style.display=t.fase?'block':'none';
-  // belt-and-suspenders: also wire up via addEventListener
-  btn.addEventListener('click', function(e){ e.stopPropagation(); irParaHoje(); });
+  btn.addEventListener('click',function(e){ e.stopPropagation(); irParaHoje(); });
 }
 
 function irParaHoje(){
-  // hide all pages
-  ['home','treino','reg','info'].forEach(id=>{
-    const el=document.getElementById('page-'+id);
+  ['home','treino','reg','info'].forEach(function(id){
+    var el=document.getElementById('page-'+id);
     if(el) el.classList.remove('active');
   });
-  // show treino page
   document.getElementById('page-treino').classList.add('active');
-  // update nav
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n=>{
-    const lbl=n.querySelector('.nav-lbl');
+  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(n){
+    var lbl=n.querySelector('.nav-lbl');
     if(lbl&&lbl.textContent.trim()==='Treino') n.classList.add('active');
   });
-  // show fase 1
-  document.querySelectorAll('.fase-content-inner').forEach(el=>{ el.style.display='none'; });
+  document.querySelectorAll('.fase-content-inner').forEach(function(el){ el.style.display='none'; });
   document.getElementById('f1').style.display='block';
-  document.querySelectorAll('.fase-tab').forEach((el,i)=>{ el.classList.toggle('active', i===0); });
+  document.querySelectorAll('.fase-tab').forEach(function(el,i){ el.classList.toggle('active',i===0); });
   window.scrollTo(0,0);
 }
 
 // ── SEMANA PROGRESS ─────────────────────────────────────
 function initProgress(){
-  const hoje=new Date();
-  const total=FIM_PLANO-INICIO_PLANO;
-  const passado=hoje-INICIO_PLANO;
-  const totalSem=Math.ceil(total/(7*86400000));
-  const semAtual=Math.max(1,Math.min(totalSem,Math.ceil(passado/(7*86400000))));
-  const pct=Math.max(0,Math.min(100,(passado/total)*100));
-  const restantes=Math.max(0,totalSem-semAtual);
-
-  document.getElementById('prog-semana').textContent=`Semana ${semAtual} de ${totalSem}`;
-  document.getElementById('prog-falta').textContent=`${restantes} sem. restantes`;
-  setTimeout(()=>{ document.getElementById('prog-fill').style.width=pct.toFixed(1)+'%'; },100);
-
-  const fasesEl=document.getElementById('prog-fases');
-  fasesEl.innerHTML=FASES.map(f=>{
-    const s=new Date(f.start), e=new Date(f.end);
-    const ativa=hoje>=s && hoje<=e;
-    return `<span class="fase-pill${ativa?' active-fase':''}">${f.label}</span>`;
+  var hoje=new Date();
+  var total=FIM_PLANO-INICIO_PLANO;
+  var passado=hoje-INICIO_PLANO;
+  var totalSem=Math.ceil(total/(7*86400000));
+  var semAtual=Math.max(1,Math.min(totalSem,Math.ceil(passado/(7*86400000))));
+  var pct=Math.max(0,Math.min(100,(passado/total)*100));
+  var restantes=Math.max(0,totalSem-semAtual);
+  document.getElementById('prog-semana').textContent='Semana '+semAtual+' de '+totalSem;
+  document.getElementById('prog-falta').textContent=restantes+' sem. restantes';
+  setTimeout(function(){ document.getElementById('prog-fill').style.width=pct.toFixed(1)+'%'; },100);
+  var fasesEl=document.getElementById('prog-fases');
+  fasesEl.innerHTML=FASES.map(function(f){
+    var s=new Date(f.start), e=new Date(f.end);
+    var ativa=hoje>=s&&hoje<=e;
+    return '<span class="fase-pill'+(ativa?' active-fase':'')+'">' + f.label + '</span>';
   }).join('');
 }
 
 // ── STAT PESO ───────────────────────────────────────────
 function updateStatPeso(){
-  const pesos=get('pesos',[]);
+  var pesos=get('pesos',[]);
   if(pesos.length) document.getElementById('stat-peso').textContent=pesos[0].val+'kg';
 }
 
 // ── CALENDÁRIO ──────────────────────────────────────────
-let calOffset=0;
+var calOffset=0;
+
+function navCal(dir){ calOffset+=dir; renderCal(); }
 
 function renderCal(){
-  const dias=get('diasFeitos',[]);
-  const hoje=new Date();
-  const viewDate=new Date(hoje.getFullYear(), hoje.getMonth()+calOffset, 1);
-  const ano=viewDate.getFullYear(), mes=viewDate.getMonth();
-  const isHojeMes=(ano===hoje.getFullYear()&&mes===hoje.getMonth());
+  var dias=getDias();
+  var hoje=new Date();
+  var viewDate=new Date(hoje.getFullYear(), hoje.getMonth()+calOffset, 1);
+  var ano=viewDate.getFullYear(), mes=viewDate.getMonth();
+  var isHojeMes=(ano===hoje.getFullYear()&&mes===hoje.getMonth());
 
-  document.getElementById('cal-titulo').textContent=`${MESES[mes].toUpperCase()} ${ano}`;
+  document.getElementById('cal-titulo').textContent=MESES[mes].toUpperCase()+' '+ano;
 
-  const primeiroDow=new Date(ano,mes,1).getDay();
-  const ultimoDia=new Date(ano,mes+1,0).getDate();
-  const mesAntUltimo=new Date(ano,mes,0).getDate();
-  const grid=document.getElementById('cal-grid');
+  var primeiroDow=new Date(ano,mes,1).getDay();
+  var ultimoDia=new Date(ano,mes+1,0).getDate();
+  var mesAntUltimo=new Date(ano,mes,0).getDate();
+  var grid=document.getElementById('cal-grid');
   grid.innerHTML='';
 
-  for(let i=primeiroDow-1;i>=0;i--){
-    const c=document.createElement('div');
+  for(var i=primeiroDow-1;i>=0;i--){
+    var c=document.createElement('div');
     c.className='cal-day outro-mes';
     c.textContent=mesAntUltimo-i;
     grid.appendChild(c);
   }
 
-  for(let d=1;d<=ultimoDia;d++){
-    const c=document.createElement('div');
-    const dk=`${ano}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const dow=new Date(ano,mes,d).getDay();
-    const eTreino=DIAS_TREINO.includes(dow);
-    const eHoje=(isHojeMes&&d===hoje.getDate());
-    const feito=dias.includes(dk);
-    let cls='cal-day';
-    if(feito) cls+=' feito';
+  for(var d=1;d<=ultimoDia;d++){
+    var cell=document.createElement('div');
+    var dk=ano+'-'+pad(mes+1)+'-'+pad(d);
+    var dow=new Date(ano,mes,d).getDay();
+    var eTreino=DIAS_TREINO.indexOf(dow)>=0;
+    var eHoje=(isHojeMes&&d===hoje.getDate());
+    var tipo=dias[dk];
+    var cfg=tipo?TIPO_CONFIG[tipo]:null;
+    var cls='cal-day';
+    if(cfg) cls+=' '+cfg.cls;
     else if(eTreino) cls+=' treino-day';
     else cls+=' descanso-day';
     if(eHoje) cls+=' today';
-    c.className=cls; c.textContent=d;
-    c.setAttribute('data-key', dk);
-    c.onclick=()=>toggleDia(dk);
-    grid.appendChild(c);
+    cell.className=cls;
+    if(cfg){
+      cell.innerHTML='<span class="day-num">'+d+'</span><span class="day-ico">'+cfg.ico+'</span>';
+    } else {
+      cell.textContent=d;
+    }
+    (function(key){ cell.addEventListener('click', function(){ openModal(key); }); })(dk);
+    grid.appendChild(cell);
   }
 
-  const total=primeiroDow+ultimoDia;
-  const resto=total%7===0?0:7-(total%7);
-  for(let i=1;i<=resto;i++){
-    const c=document.createElement('div');
-    c.className='cal-day outro-mes'; c.textContent=i;
-    grid.appendChild(c);
+  var totalC=primeiroDow+ultimoDia;
+  var resto=totalC%7===0?0:7-(totalC%7);
+  for(var j=1;j<=resto;j++){
+    var ec=document.createElement('div');
+    ec.className='cal-day outro-mes'; ec.textContent=j;
+    grid.appendChild(ec);
   }
 
-  const jaFez=dias.includes(todayKey());
-  const btn=document.getElementById('check-hoje-btn');
+  var tk=todayKey();
+  var jaFez=!!dias[tk]&&dias[tk]!=='descanso';
+  var btn=document.getElementById('check-hoje-btn');
   btn.disabled=jaFez;
-  btn.textContent=jaFez?'✓ JÁ MARCADO HOJE!':'✓ TREINEI HOJE';
+  var cfg2=dias[tk]?TIPO_CONFIG[dias[tk]]:null;
+  btn.textContent=jaFez?('\u2713 '+(cfg2?cfg2.label:'FEITO HOJE')):'\u2713 MARCAR HOJE';
 }
 
-function navCal(dir){ calOffset+=dir; renderCal(); }
+// ── MODAL ───────────────────────────────────────────────
+var _modalKey=null, _selectedTipo=null;
 
-function toggleDia(dk){
-  const dias=get('diasFeitos',[]);
-  const idx=dias.indexOf(dk);
-  if(idx>=0){ dias.splice(idx,1); } else { dias.push(dk); }
-  set('diasFeitos',dias);
+function openModal(dk){
+  _modalKey=dk; _selectedTipo=null;
+  var d=new Date(dk+'T12:00:00');
+  document.getElementById('modal-title').textContent='O QUE FEZ NESTE DIA?';
+  document.getElementById('modal-date').textContent=DIAS_SEM[d.getDay()]+', '+d.getDate()+' '+MESES_AB[d.getMonth()];
+  document.querySelectorAll('.modal-opt').forEach(function(o){ o.classList.remove('selected'); });
+  var dias=getDias();
+  if(dias[dk]){
+    _selectedTipo=dias[dk];
+    var el=document.querySelector('.modal-opt[data-tipo="'+dias[dk]+'"]');
+    if(el) el.classList.add('selected');
+    document.getElementById('modal-clear').style.display='block';
+  } else {
+    document.getElementById('modal-clear').style.display='none';
+  }
+  document.getElementById('modal-dia').classList.add('show');
+}
+
+function selectOpt(el, tipo){
+  document.querySelectorAll('.modal-opt').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected');
+  _selectedTipo=tipo;
+}
+
+function saveDia(){
+  if(!_selectedTipo||!_modalKey){ closeModal(); return; }
+  var dias=getDias();
+  dias[_modalKey]=_selectedTipo;
+  saveDias(dias);
+  closeModal();
   renderCal(); updateStreakUI();
 }
 
-function marcarHoje(){
-  const dias=get('diasFeitos',[]);
-  const k=todayKey();
-  if(!dias.includes(k)){ dias.push(k); set('diasFeitos',dias); }
+function clearDia(){
+  if(!_modalKey) return;
+  var dias=getDias();
+  delete dias[_modalKey];
+  saveDias(dias);
+  closeModal();
   renderCal(); updateStreakUI();
 }
+
+function closeModal(){
+  document.getElementById('modal-dia').classList.remove('show');
+  _modalKey=null; _selectedTipo=null;
+}
+
+function modalOutsideClick(e){
+  if(e.target===document.getElementById('modal-dia')) closeModal();
+}
+
+function marcarHoje(){ openModal(todayKey()); }
 
 // ── DONE OVERLAY ────────────────────────────────────────
 function checkAllDone(){
-  const cards=[...document.querySelectorAll('#page-treino .ex-card')];
-  const total=cards.filter(c=>c.hasAttribute('onclick')).length;
-  const done=cards.filter(c=>c.classList.contains('done')&&c.hasAttribute('onclick')).length;
-  if(total>0&&done===total) document.getElementById('done-overlay').classList.add('show');
+  var cards=[].slice.call(document.querySelectorAll('#page-treino .ex-card[onclick]'));
+  if(!cards.length) return;
+  var done=cards.filter(function(c){ return c.classList.contains('done'); });
+  if(done.length===cards.length) document.getElementById('done-overlay').classList.add('show');
 }
 function closeDone(){ document.getElementById('done-overlay').classList.remove('show'); }
 
 // ── EXERCISE TOGGLE ─────────────────────────────────────
-function toggleEx(card){
-  card.classList.toggle('done');
-  setTimeout(checkAllDone,200);
-}
+function toggleEx(card){ card.classList.toggle('done'); setTimeout(checkAllDone,200); }
 function resetChecks(){
-  document.querySelectorAll('#page-treino .ex-card').forEach(c=>c.classList.remove('done'));
+  document.querySelectorAll('#page-treino .ex-card').forEach(function(c){ c.classList.remove('done'); });
 }
 
 // ── FASE TABS ───────────────────────────────────────────
 function showFase(id,btn){
-  document.querySelectorAll('.fase-content-inner').forEach(el=>{ el.style.display='none'; });
-  document.querySelectorAll('.fase-tab').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.fase-content-inner').forEach(function(el){ el.style.display='none'; });
+  document.querySelectorAll('.fase-tab').forEach(function(el){ el.classList.remove('active'); });
   document.getElementById(id).style.display='block';
   if(btn) btn.classList.add('active');
 }
 
 // ── PAGE NAV ────────────────────────────────────────────
 function showPage(name,btn){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
   document.getElementById('page-'+name).classList.add('active');
   if(btn) btn.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo(0,0);
 }
 
 // ── PESO ────────────────────────────────────────────────
 function addPeso(){
-  const v=parseFloat(document.getElementById('peso-input').value);
-  if(!v||v<40||v>250){ alert('Peso inválido!'); return; }
-  const pesos=get('pesos',[]);
+  var v=parseFloat(document.getElementById('peso-input').value);
+  if(!v||v<40||v>250){ alert('Peso invalido!'); return; }
+  var pesos=get('pesos',[]);
   pesos.unshift({val:v,date:new Date().toLocaleDateString('pt-BR'),ts:Date.now()});
   set('pesos',pesos);
   document.getElementById('peso-input').value='';
   renderPesos(); updateStatPeso();
 }
 function delPeso(i){
-  const pesos=get('pesos',[]);
-  pesos.splice(i,1); set('pesos',pesos);
+  var pesos=get('pesos',[]); pesos.splice(i,1); set('pesos',pesos);
   renderPesos(); updateStatPeso();
 }
 function renderPesos(){
-  const pesos=get('pesos',[]);
-  const el=document.getElementById('peso-list');
+  var pesos=get('pesos',[]);
+  var el=document.getElementById('peso-list');
   if(!pesos.length){ el.innerHTML='<div class="reg-empty">Nenhum registro ainda. Anota toda semana!</div>'; return; }
-  el.innerHTML=pesos.map((p,i)=>{
-    let diff='';
+  el.innerHTML=pesos.map(function(p,i){
+    var diff='';
     if(i<pesos.length-1){
-      const d=p.val-pesos[i+1].val;
-      const cls=d<0?'diff-down':'diff-up';
-      const s=d<0?'▼':'▲';
-      diff=`<span class="pe-diff ${cls}">${s} ${Math.abs(d).toFixed(1)}kg</span>`;
+      var d=p.val-pesos[i+1].val;
+      var cls=d<0?'diff-down':'diff-up';
+      var s=d<0?'\u25BC':'\u25B2';
+      diff='<span class="pe-diff '+cls+'">'+s+' '+Math.abs(d).toFixed(1)+'kg</span>';
     }
-    return `<div class="peso-entry">
-      <div><div class="pe-val">${p.val}kg</div><div class="pe-date">${p.date}</div></div>
-      <div style="display:flex;align-items:center;gap:8px">${diff}<button class="del-btn" onclick="delPeso(${i})">✕</button></div>
-    </div>`;
+    return '<div class="peso-entry"><div><div class="pe-val">'+p.val+'kg</div><div class="pe-date">'+p.date+'</div></div><div style="display:flex;align-items:center;gap:8px">'+diff+'<button class="del-btn" onclick="delPeso('+i+')">\u2715</button></div></div>';
   }).join('');
 }
 
 // ── CARGA ───────────────────────────────────────────────
 function addCarga(){
-  const ex=document.getElementById('carga-ex').value;
-  const v=parseFloat(document.getElementById('carga-input').value);
-  if(!ex){ alert('Seleciona o exercício!'); return; }
-  if(!v||v<1){ alert('Carga inválida!'); return; }
-  const cargas=get('cargas',[]);
-  cargas.unshift({ex,val:v,date:new Date().toLocaleDateString('pt-BR'),ts:Date.now()});
+  var ex=document.getElementById('carga-ex').value;
+  var v=parseFloat(document.getElementById('carga-input').value);
+  if(!ex){ alert('Seleciona o exercicio!'); return; }
+  if(!v||v<1){ alert('Carga invalida!'); return; }
+  var cargas=get('cargas',[]);
+  cargas.unshift({ex:ex,val:v,date:new Date().toLocaleDateString('pt-BR'),ts:Date.now()});
   set('cargas',cargas);
   document.getElementById('carga-input').value='';
   document.getElementById('carga-ex').value='';
   renderCargas();
 }
 function delCarga(i){
-  const cargas=get('cargas',[]);
-  cargas.splice(i,1); set('cargas',cargas);
+  var cargas=get('cargas',[]); cargas.splice(i,1); set('cargas',cargas);
   renderCargas();
 }
 function renderCargas(){
-  const cargas=get('cargas',[]);
-  const el=document.getElementById('carga-list');
-  if(!cargas.length){ el.innerHTML='<div class="reg-empty">Nenhuma carga registrada. Anota após cada treino!</div>'; return; }
-  el.innerHTML=cargas.map((c,i)=>{
-    const prev=cargas.slice(i+1).find(x=>x.ex===c.ex);
-    let diff='';
+  var cargas=get('cargas',[]);
+  var el=document.getElementById('carga-list');
+  if(!cargas.length){ el.innerHTML='<div class="reg-empty">Nenhuma carga registrada. Anota apos cada treino!</div>'; return; }
+  el.innerHTML=cargas.map(function(c,i){
+    var prev=cargas.slice(i+1).find(function(x){ return x.ex===c.ex; });
+    var diff='';
     if(prev){
-      const d=c.val-prev.val;
+      var d=c.val-prev.val;
       if(d!==0){
-        const cls=d>0?'diff-down':'diff-up';
-        const s=d>0?'▲':'▼';
-        diff=`<div class="ce-diff ${cls}">${s} ${Math.abs(d).toFixed(1)}kg</div>`;
+        var cls=d>0?'diff-down':'diff-up';
+        var s=d>0?'\u25B2':'\u25BC';
+        diff='<div class="ce-diff '+cls+'">'+s+' '+Math.abs(d).toFixed(1)+'kg</div>';
       }
     }
-    return `<div class="carga-entry">
-      <div><div class="ce-ex">${c.ex}</div><div class="ce-date">${c.date}</div></div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <div style="text-align:right"><div class="ce-val">${c.val}kg</div>${diff}</div>
-        <button class="del-btn" onclick="delCarga(${i})">✕</button>
-      </div>
-    </div>`;
+    return '<div class="carga-entry"><div><div class="ce-ex">'+c.ex+'</div><div class="ce-date">'+c.date+'</div></div><div style="display:flex;align-items:center;gap:8px"><div style="text-align:right"><div class="ce-val">'+c.val+'kg</div>'+diff+'</div><button class="del-btn" onclick="delCarga('+i+')">\u2715</button></div></div>';
   }).join('');
 }
 
